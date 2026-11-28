@@ -2,6 +2,8 @@
 
 # TipTap for REDAXO 6
 
+> **Kompatibel mit [fluid](https://github.com/KLXM/fluid)**, dem Bearbeiten direkt auf der Website für REDAXO 6. tiptap funktioniert auch ohne fluid. Mit [fluid plus](https://github.com/KLXM/fluid_plus) ist es eingebunden: Texte werden direkt auf der Seite und in der Seitenleiste bearbeitet.
+
 WYSIWYG- und Markdown-Editor für REDAXO 6 auf Basis von [TipTap](https://tiptap.dev) (ProseMirror). Er läuft im
 Backend, in Collections und im Frontend.
 Ein AddOn von [KLXM Crossmedia](https://klxm.de). · [English](README.md)
