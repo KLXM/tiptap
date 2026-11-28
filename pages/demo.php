@@ -42,13 +42,13 @@ $form = '<form method="post" action="' . Url::currentBackendPage() . '">'
     . '<div class="rex-form-actions"><button class="rex-button" data-variant="primary" type="submit">' . I18n::msg('tiptap_demo_submit') . '</button></div>'
     . '</form>';
 
-echo new Section(title: I18n::msg('tiptap_demo'), body: Html::raw('<p>' . I18n::msg('tiptap_demo_intro') . '</p>' . $form))->render();
+echo new Section(title: I18n::rawMsg('tiptap_demo'), body: Html::raw('<p>' . I18n::msg('tiptap_demo_intro') . '</p>' . $form))->render();
 
 if ('post' === Request::requestMethod() && $csrf->isValid()) {
     $stored = Tiptap::sanitize($value, $profile);
     $rendered = Tiptap::render($stored, $profile);
     echo '<div class="tt-demo-output">'
-        . new Section(title: I18n::msg('tiptap_demo_stored'), body: Html::raw('<pre class="rex-code"><code>' . escape($stored) . '</code></pre>'))->render()
-        . new Section(title: I18n::msg('tiptap_demo_rendered'), body: Html::raw('<div class="rex-tiptap-prose">' . $rendered . '</div><details><summary>HTML</summary><pre class="rex-code"><code>' . escape($rendered) . '</code></pre></details>'))->render()
+        . new Section(title: I18n::rawMsg('tiptap_demo_stored'), body: Html::raw('<pre class="rex-code"><code>' . escape($stored) . '</code></pre>'))->render()
+        . new Section(title: I18n::rawMsg('tiptap_demo_rendered'), body: Html::raw('<div class="rex-tiptap-prose">' . $rendered . '</div><details><summary>HTML</summary><pre class="rex-code"><code>' . escape($rendered) . '</code></pre></details>'))->render()
         . '</div>';
 }

@@ -53,7 +53,7 @@ if (!$tables) {
 
 echo '<form method="post" action="' . Url::currentBackendPage() . '">'
     . $csrf->getHiddenField()
-    . new Section(title: I18n::msg('tiptap_settings_output'), body: Html::raw($body))->render()
-    . new Section(title: I18n::msg('tiptap_settings_records'), body: Html::raw($records))->render()
+    . new Section(title: I18n::rawMsg('tiptap_settings_output'), body: Html::raw($body))->render()
+    . new Section(title: I18n::rawMsg('tiptap_settings_records'), body: Html::raw($records))->render()
     . '<div class="rex-form-actions"><button class="rex-button" data-variant="primary" type="submit">' . I18n::msg('tiptap_save') . '</button></div>'
     . '</form>';

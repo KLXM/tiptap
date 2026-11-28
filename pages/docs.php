@@ -37,4 +37,4 @@ if (null !== $current) {
     $content = '<div class="rex-docs-content tt-docs">' . str_replace('<table>', '<table class="rex-table">', $content) . '</div>';
 }
 
-echo new Section(title: I18n::msg('tiptap_docs'), body: Html::raw($nav . $content))->render();
+echo new Section(title: I18n::rawMsg('tiptap_docs'), body: Html::raw($nav . $content))->render();

@@ -224,7 +224,7 @@ if ('edit' === $func || 'add' === $func) {
     };
     if (null !== $phpCode) {
         $path = $profile->isCode() ? I18n::msg('tiptap_php_replace', (string) $profile->class) : I18n::msg('tiptap_php_where');
-        $intro .= new Section(title: I18n::msg('tiptap_as_php'), body: Html::raw(
+        $intro .= new Section(title: I18n::rawMsg('tiptap_as_php'), body: Html::raw(
             '<p>' . $path . '</p>'
             . '<div class="tt-php"><clipboard-copy for="tt-php-code" class="rex-button" data-size="sm"><i class="rex-icon fa-regular fa-copy" aria-hidden="true"></i> ' . I18n::msg('tiptap_copy') . '</clipboard-copy>'
             . '<pre class="rex-code"><code id="tt-php-code">' . escape($phpCode) . '</code></pre></div>',
@@ -238,7 +238,7 @@ if ('edit' === $func || 'add' === $func) {
         . '<input type="hidden" name="previous" value="' . escape($previous) . '">'
         . new Section(title: 'add' === $func ? I18n::msg('tiptap_profile_add') : I18n::msg('tiptap_profile_edit', $profile->label), body: Html::raw($body))->render()
         . $builder
-        . new Section(title: I18n::msg('tiptap_usage'), body: Html::raw($usage), collapsible: true, collapsed: 'add' === $func)->render()
+        . new Section(title: I18n::rawMsg('tiptap_usage'), body: Html::raw($usage), collapsible: true, collapsed: 'add' === $func)->render()
         . $buttons
         . '</form>';
 
@@ -259,7 +259,7 @@ if ('import_form' === $func) {
         . '<div class="rex-form-actions"><button class="rex-button" data-variant="primary" type="submit">' . I18n::msg('tiptap_import') . '</button> '
         . '<a class="rex-button" data-variant="link" href="' . Url::currentBackendPage() . '">' . I18n::msg('tiptap_cancel') . '</a></div>'
         . '</form>';
-    echo new Section(title: I18n::msg('tiptap_import'), body: Html::raw($body))->render();
+    echo new Section(title: I18n::rawMsg('tiptap_import'), body: Html::raw($body))->render();
 
     return;
 }
@@ -306,4 +306,4 @@ $options = '<a class="rex-button" data-variant="primary" data-size="sm" href="' 
     . '<a class="rex-button" data-size="sm" href="' . Url::currentBackendPage(['func' => 'import_form']) . '"><i class="rex-icon fa-solid fa-upload" aria-hidden="true"></i> ' . I18n::msg('tiptap_import') . '</a> '
     . '<a class="rex-button" data-size="sm" href="' . Url::currentBackendPage(['func' => 'export_all']) . '"><i class="rex-icon fa-solid fa-download" aria-hidden="true"></i> ' . I18n::msg('tiptap_export_all') . '</a>';
 
-echo new Section(title: I18n::msg('tiptap_profiles'), content: Html::raw($table), options: Html::raw($options))->render();
+echo new Section(title: I18n::rawMsg('tiptap_profiles'), content: Html::raw($table), options: Html::raw($options))->render();

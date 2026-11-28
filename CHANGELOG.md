@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.12 – 2026-11-28
+
+- Behoben: Abschnittstitel mit Sonderzeichen erschienen doppelt maskiert.
+- README: Screenshot des YForm-Felds, Hinweis „Kompatibel mit fluid“.
+
 ## 1.0.0-beta.11 – 2026-11-28
 
 - Behoben: Ohne YForm brachen Konsole und Website ab („Class Yakamara\\YForm\\Field\\Textarea not found“), weil die YForm-Feldklasse `YForm\\Editor` ohne Prüfung geladen wurde. Jetzt mit Guard wie bei anderen optionalen Klassen.
