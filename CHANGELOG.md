@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.11 – 2026-11-28
+
+- Behoben: Ohne YForm brachen Konsole und Website ab („Class Yakamara\\YForm\\Field\\Textarea not found“), weil die YForm-Feldklasse `YForm\\Editor` ohne Prüfung geladen wurde. Jetzt mit Guard wie bei anderen optionalen Klassen.
+
 ## 1.0.0-beta.10 – 2026-11-28
 
 - Verlangt `klxm/meta_extras` (bisher `klxm/klxm_meta`, umbenannt; Alternativtexte unverändert).

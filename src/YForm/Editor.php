@@ -18,6 +18,12 @@ use function trim;
 use const ENT_HTML5;
 use const ENT_QUOTES;
 
+
+// Only with YForm (tiptap also runs without)
+if (!class_exists(Textarea::class)) {
+    return;
+}
+
 /**
  * YForm 6 field with TipTap editor (tables and forms, backend and frontend).
  *
