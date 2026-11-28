@@ -69,6 +69,10 @@ An addon by [KLXM Crossmedia](https://klxm.de). · [Deutsch](README.de.md)
 | --- | --- |
 | ![Link bar](docs/images/link-bubble.png) | ![Markdown source](docs/images/source-markdown.png) |
 
+| As a YForm field (here the glossary’s explanation) | |
+| --- | --- |
+| ![TipTap as the editor of a YForm text field](docs/images/yform-field.png) | |
+
 ## Installation
 
 ```bash

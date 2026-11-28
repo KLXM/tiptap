@@ -74,6 +74,10 @@ Ein AddOn von [KLXM Crossmedia](https://klxm.de). · [English](README.md)
 | --- | --- |
 | ![HTML-Quelltext mit Hervorhebung](docs/images/source-html.png) | ![Profilliste](docs/images/profiles.png) |
 
+| Als YForm-Feld (hier die Erklärung im Glossar) | |
+| --- | --- |
+| ![TipTap als Editor eines YForm-Textfelds](docs/images/yform-field.png) | |
+
 ## Installation
 
 ```bash
