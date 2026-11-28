@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.10 – 2026-11-28
+
+- Verlangt `klxm/meta_extras` (bisher `klxm/klxm_meta`, umbenannt; Alternativtexte unverändert).
+
 ## 1.0.0-beta.9 – 2026-11-28
 
 - **Umbenannt (Bruch):** `#[AsProfile]` → `#[AsTiptapProfile]`, passend zu `#[AsTiptapStyles]`. Eigene Profile bitte anpassen (Attribut und `use`-Zeile).

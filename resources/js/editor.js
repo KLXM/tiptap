@@ -1181,7 +1181,7 @@ export class RexTiptapEditor {
         let media = attrs.media ?? null;
 
         const src = el('input', {type: 'text', className: 'rex-input', value: attrs.src ?? '', readonly: !image.external, spellcheck: 'false'});
-        // Alt text: empty = from the media pool (klxm_meta, per language, inserted on output),
+        // Alt text: empty = from the media pool (meta_extras, per language, inserted on output),
         // custom text overrides, "decorative" = alt="". Without media pool (external address) the text here applies.
         const alt = el('input', {type: 'text', className: 'rex-input', value: attrs.alt ?? ''});
         const decorative = el('input', {type: 'checkbox'});

@@ -154,7 +154,7 @@ final class Output
                 $type = preg_match('~\sdata-rex-media-type="([^"]+)"~', $attrs, $t) ? html_entity_decode($t[1], ENT_QUOTES) : '';
                 $src = self::mediaUrl($name, $type);
                 $attrs = (string) preg_replace('~\s(src|data-rex-media|data-rex-media-type)="[^"]*"~', '', $attrs);
-                // without own alt text: from the media pool (klxm_meta), decorative images alt=""
+                // without own alt text: from the media pool (meta_extras), decorative images alt=""
                 if (!preg_match('~\salt\b(?!-)~', $attrs)) {
                     $attrs = ' alt="' . htmlspecialchars(Alt::attribute($name), ENT_QUOTES) . '"' . $attrs;
                 } else {

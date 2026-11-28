@@ -141,7 +141,7 @@ final class Tiptap
             if ($config['upload']['enabled'] && $user->getComplexPerm('media')->hasMediaPerm()) {
                 $config['uploadApi'] = Url::backendController(UploadApi::getUrlParams());
             }
-            // Alt text from the media pool (klxm_meta) in the language of the content
+            // Alt text from the media pool (meta_extras) in the language of the content
             $config['mediaInfoApi'] = Url::backendController(MediaInfoApi::getUrlParams());
             $config['language'] = Language::getCurrentId();
             // Title/thumbnail of YouTube/Vimeo, approval of HTML embeds (permission tiptap[html_embed])
