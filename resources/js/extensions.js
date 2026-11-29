@@ -272,7 +272,11 @@ export function normalizeUrl(url) {
     return value;
 }
 
-/** Picker for pages and media: of a website interface (RexTiptap.pick, e.g. fluid) or of the backend (rex.pick) */
+/**
+ * Picker for pages and media: of a website interface (RexTiptap.pick, e.g. fluid), of the backend (rex.pick) or on
+ * the website the FrontendPicker of fluid when a page loads it (Klxm\Fluid\Picker\FrontendPicker::head())
+ */
 export function picker(config) {
-    return window.RexTiptap?.pick ?? (config.backend ? window.rex?.pick : null) ?? null;
+    const site = window.FrontendPicker?.pick ? (type, options) => window.FrontendPicker.pick(type, options) : null;
+    return window.RexTiptap?.pick ?? (config.backend ? window.rex?.pick : site) ?? null;
 }

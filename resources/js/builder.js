@@ -739,3 +739,25 @@ document.addEventListener('change', e => {
         window.location.href = url.toString();
     }
 });
+
+// Settings → address template of a record table: choose the page in the core linkmap (rex.pick). Writes
+// redaxo://ID and keeps parameters and anchor of the template (default ?id={id}); free input stays possible.
+document.addEventListener('click', async e => {
+    const button = e.target.closest?.('[data-tiptap-record-pick]');
+    const group = button?.closest('[data-tiptap-record-url]');
+    const input = group?.querySelector('input');
+    if (!input || typeof window.rex?.pick !== 'function') {
+        return;
+    }
+    const [item] = await window.rex.pick('article', {
+        category: Number(group.dataset.category) || undefined,
+        language: Number(group.dataset.language) || undefined,
+    }) ?? [];
+    if (!item) {
+        return;
+    }
+    const current = /^redaxo:\/\/\d+(?:-\d+)?([?#].*)?$/.exec(input.value.trim());
+    input.value = 'redaxo://' + item.value + (current ? (current[1] ?? '') : '?id={id}');
+    input.dispatchEvent(new Event('input', {bubbles: true}));
+    input.focus();
+});

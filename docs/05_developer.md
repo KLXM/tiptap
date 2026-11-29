@@ -260,7 +260,8 @@ Client-Konfiguration eines Profils (`Tiptap::clientConfig()`). Profile kommen da
 
 **Auswahl von Seiten und Medien:** Die Dialoge nutzen `RexTiptap.pick(type, options)`, sonst im Backend `rex.pick()`.
 Eine Oberfläche auf der Website setzt eine eigene Auswahl mit derselben Antwort (`[{value, label}]`), z. B. fluid:
-`RexTiptap.pick = (type, options) => FrontendPicker.pick(type, options);`
+`RexTiptap.pick = (type, options) => FrontendPicker.pick(type, options);`. Ohne eigene Auswahl nimmt der Editor auf der
+Website den FrontendPicker von fluid, sobald die Seite ihn lädt (`Klxm\Fluid\Picker\FrontendPicker::head()`).
 
 **Shadow DOM:** Editoren funktionieren auch im Shadow DOM einer Oberfläche (Fokus und Klicks über `getRootNode()` bzw.
 `composedPath()`). Die Oberfläche lädt dann `tiptap.css` in ihren Shadow Root und ruft `RexTiptap.upgrade(root)` für

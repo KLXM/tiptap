@@ -69,7 +69,8 @@ Im Link-Dialog öffnet **Datensatz wählen** eine Suche in den Tabellen, die das
    ```
 
 2. oder über die Vorlage unter **TipTap-Editor → Einstellungen**, z. B. `redaxo://12?news_id={id}`. Daraus wird
-   die Adresse von Artikel 12 mit dem Parameter.
+   die Adresse von Artikel 12 mit dem Parameter. Der Knopf neben dem Feld öffnet die Linkmap und setzt `redaxo://ID`
+   ein, die Parameter bleiben stehen.
 
 Ohne beides wird der Link zu `#`.
 
