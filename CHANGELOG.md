@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.14 – 2026-11-29
+
+- Videos im Text mit Untertiteln aus dem Video-Editor tragen `data-video-editor-tracks`: Mit klxm/video_editor ≥ 1.0.0-beta.6 laden sie ihre Untertitel per Skript – iOS 18 spielt Videos mit mehreren `<track>`-Elementen sonst nicht ab.
+
 ## 1.0.0-beta.13 – 2026-11-29
 
 - Einstellungen → Datensätze verlinken: Die Adress-Vorlage je Tabelle hat einen Knopf für die Linkmap des Cores; er setzt `redaxo://ID` ein und lässt Parameter wie `?id={id}` stehen. Freie Eingabe bleibt möglich.

@@ -220,6 +220,10 @@ final class Output
                     $inner .= '<track kind="' . htmlspecialchars($track['kind'], ENT_QUOTES) . '" src="' . htmlspecialchars($track['url'], ENT_QUOTES)
                         . '" srclang="' . htmlspecialchars($track['lang'], ENT_QUOTES) . '" label="' . htmlspecialchars($track['label'], ENT_QUOTES) . '"' . ($default ? ' default' : '') . '>';
                 }
+                // marker: video_editor loads these subtitles by script on the website (iOS 18 fails videos with <track>)
+                if (str_contains($inner, '<track') && !str_contains($attrs, 'data-video-editor-tracks')) {
+                    $attrs .= ' data-video-editor-tracks';
+                }
             }
 
             // class for styles and alignment on the website (tiptap-media.css)
