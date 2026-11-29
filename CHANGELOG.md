@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.13 – 2026-11-29
 
 - Einstellungen → Datensätze verlinken: Die Adress-Vorlage je Tabelle hat einen Knopf für die Linkmap des Cores; er setzt `redaxo://ID` ein und lässt Parameter wie `?id={id}` stehen. Freie Eingabe bleibt möglich.
 - Link- und Bilddialog auf der Website: Ohne eigene Auswahl (`RexTiptap.pick`) nutzt der Editor den FrontendPicker von fluid, wenn die Seite ihn lädt.
