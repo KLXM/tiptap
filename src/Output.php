@@ -2,7 +2,7 @@
 
 namespace Klxm\Tiptap;
 
-use Klxm\Meta\Alt;
+use Klxm\Tiptap\Media\AltText;
 use Klxm\Tiptap\Media\HtmlEmbed;
 use Klxm\Tiptap\Media\Oembed;
 use Klxm\VideoEditor\VideoEditor;
@@ -156,7 +156,7 @@ final class Output
                 $attrs = (string) preg_replace('~\s(src|data-rex-media|data-rex-media-type)="[^"]*"~', '', $attrs);
                 // without own alt text: from the media pool (meta_extras), decorative images alt=""
                 if (!preg_match('~\salt\b(?!-)~', $attrs)) {
-                    $attrs = ' alt="' . htmlspecialchars(Alt::attribute($name), ENT_QUOTES) . '"' . $attrs;
+                    $attrs = ' alt="' . htmlspecialchars(AltText::attribute($name), ENT_QUOTES) . '"' . $attrs;
                 } else {
                     // the sanitizer writes an empty alt (decorative) without value
                     $attrs = (string) preg_replace('~\salt(?=[\s/>]|$)(?!=)~', ' alt=""', $attrs);

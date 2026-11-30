@@ -2,7 +2,7 @@
 
 **klxm/tiptap** ist der Text-Editor (WYSIWYG und Markdown, auf Basis von TipTap) für REDAXO 6: Profile mit
 Werkzeug-Builder, Formular-Feld, YForm-Feld und Einsatz auf der Website. Composer: `klxm/tiptap`, verlangt
-`redaxo/core` ^6 und `klxm/meta_extras`; `klxm/video_editor` optional. Läuft ohne fluid; fluid plus bindet es ein.
+`redaxo/core` ^6; `klxm/meta_extras` und `klxm/video_editor` optional. Läuft ohne fluid; fluid plus bindet es ein.
 
 ## Aufbau
 

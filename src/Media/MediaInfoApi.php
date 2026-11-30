@@ -2,7 +2,6 @@
 
 namespace Klxm\Tiptap\Media;
 
-use Klxm\Meta\Alt;
 use Override;
 use Redaxo\Core\ApiFunction\ApiFunction;
 use Redaxo\Core\ApiFunction\AsApiFunction;
@@ -29,8 +28,8 @@ final class MediaInfoApi extends ApiFunction
         Response::cleanOutputBuffers();
         Response::setHeader('Cache-Control', 'no-store');
         Response::sendJson(null === $media ? ['error' => 'not found'] : [
-            'alt' => Alt::of($media),
-            'decorative' => Alt::isDecorative($media),
+            'alt' => AltText::of($media),
+            'decorative' => AltText::isDecorative($media),
             'title' => $media->title,
         ]);
         exit;

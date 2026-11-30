@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.15 – 2026-11-30
+
+- meta_extras ist nicht mehr Pflicht: Ohne meta_extras bekommen Bilder ohne eigenen Alternativtext den Titel des Mediums.
+
 ## 1.0.0-beta.14 – 2026-11-29
 
 - Videos im Text mit Untertiteln aus dem Video-Editor tragen `data-video-editor-tracks`: Mit klxm/video_editor ≥ 1.0.0-beta.6 laden sie ihre Untertitel per Skript – iOS 18 spielt Videos mit mehreren `<track>`-Elementen sonst nicht ab.

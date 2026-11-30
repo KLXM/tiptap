@@ -2,7 +2,6 @@
 
 namespace Klxm\Tiptap\Media;
 
-use Klxm\Meta\Alt;
 use Klxm\Tiptap\Profiles;
 use Override;
 use Redaxo\Core\ApiFunction\ApiFunction;
@@ -80,7 +79,7 @@ final class UploadApi extends ApiFunction
                 'file' => $media->fileName,
                 'kind' => in_array($extension, $videos, true) && !in_array($extension, $images, true) ? 'video' : 'image',
                 'title' => $media->title,
-                'alt' => Alt::of($media),
+                'alt' => AltText::of($media),
             ]);
         } catch (UserMessageException $e) {
             Response::setStatus(Response::HTTP_BAD_REQUEST);
