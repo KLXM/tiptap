@@ -92,6 +92,15 @@ final class Output
                 $class .= ' rex-ratio-16x9';
             }
             $e = static fn (string $v): string => htmlspecialchars($v, ENT_QUOTES);
+            // addon videojs (klxm/videojs): its player instead of the placeholder – loads nothing before „play“, with
+            // consent_kit behind its placeholder and the still from the own server (profile without consent: iframe)
+            if ($twoClick && class_exists(\Klxm\Videojs\Videojs::class) && \Redaxo\Core\Addon\Addon::exists('videojs')) {
+                $ratio = preg_match('~rex-ratio-(\d+)x(\d+)~', $class, $r) ? $r[1] . '/' . $r[2] : '16/9';
+                $player = \Klxm\Videojs\Videojs::player($url, $title)->ratio($ratio)->html();
+                if ('' !== $player) {
+                    return '<figure class="rex-oembed-videojs">' . $player . '</figure>';
+                }
+            }
             $figure = '<figure class="rex-oembed ' . $e(trim($class)) . '">';
             if (!$twoClick) {
                 return $figure . '<iframe src="' . $e(Oembed::playerUrl($video)) . '" title="' . $e($title) . '" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></figure>';

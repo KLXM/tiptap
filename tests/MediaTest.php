@@ -117,18 +117,32 @@ final class MediaTest extends TestCase
         $html = '<figure data-rex-oembed="https://youtu.be/test1234567" class="rex-ratio-9x16"><a href="https://youtu.be/test1234567">x</a></figure>';
 
         $out = Tiptap::render($html, $this->profile([['oembed']]));
+        if (\Redaxo\Core\Addon\Addon::exists('videojs')) {
+            // with the addon videojs: its player (consent and still come from consent_kit, if installed)
+            self::assertStringContainsString('class="rex-oembed-videojs"', $out);
+            self::assertStringContainsString('<youtube-video src="https://www.youtube-nocookie.com/', $out);
+            self::assertStringContainsString('videojs-player--r9-16', $out);
+            self::assertStringContainsString('Testvideo', $out);
+            self::assertStringNotContainsString('<iframe', $out);
+        } else {
+            $this->assertPlaceholder($out);
+        }
+
+        $direct = Tiptap::render($html, $this->profile([['oembed']], ['embed' => ['consent' => false]]));
+        self::assertStringContainsString('<iframe src="https://www.youtube-nocookie.com/embed/test1234567?rel=0"', $direct);
+
+        self::assertSame('', Tiptap::render('<figure data-rex-oembed="https://example.com/x"></figure>', $this->profile([['oembed']])));
+    }
+
+    /** Two-click placeholder of TipTap (without the addon videojs) */
+    private function assertPlaceholder(string $out): void
+    {
         self::assertStringContainsString('class="rex-oembed rex-ratio-9x16"', $out);
         self::assertStringContainsString('data-consent-service="youtube"', $out);
         self::assertStringContainsString('data-consent-src="https://www.youtube-nocookie.com/embed/test1234567?rel=0&amp;autoplay=1"', $out);
         self::assertStringContainsString('data-consent-load', $out);
         self::assertStringContainsString('Testvideo', $out);
         self::assertStringNotContainsString('<iframe', $out);
-
-        $direct = Tiptap::render($html, $this->profile([['oembed']], ['embed' => ['consent' => false]]));
-        self::assertStringContainsString('<iframe src="https://www.youtube-nocookie.com/embed/test1234567?rel=0"', $direct);
-
-        self::assertSame('', Tiptap::render('<figure data-rex-oembed="https://example.com/x"></figure>', $this->profile([['oembed']])));
-        File::delete($cache);
     }
 
     public function testImageAlt(): void

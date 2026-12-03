@@ -55,6 +55,7 @@
     },
     "suggest": {
         "klxm/meta_extras": "Alt texts and decorative images from the media pool",
-        "klxm/video_editor": "Poster, web versions and subtitles for videos from the media pool"
+        "klxm/video_editor": "Poster, web versions and subtitles for videos from the media pool",
+        "klxm/videojs": "YouTube and Vimeo from rich text play in the Video.js player (with consent_kit behind its placeholder)"
     }
 }
