@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.17 – 2026-12-08
+
+- Profile: Der Titel beim Anlegen und Bearbeiten wird nicht mehr doppelt escapt (Anpassung an REDAXO-Core #6854), z. B. „&amp;“ statt „&“ im Profilnamen.
+
 ## 1.0.0-beta.16 – 2026-12-03
 
 - YouTube und Vimeo aus dem Editor spielen im Player von Video.js, wenn das AddOn `klxm/videojs` installiert ist. Mit consent_kit stehen sie hinter dessen Platzhalter, das Standbild kommt vom eigenen Server. Profile ohne Einwilligung binden weiter das iframe direkt ein. Ohne videojs bleibt der bisherige 2-Klick-Platzhalter.
