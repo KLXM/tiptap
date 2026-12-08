@@ -236,7 +236,7 @@ if ('edit' === $func || 'add' === $func) {
         . $csrf->getHiddenField()
         . '<input type="hidden" name="func" value="save">'
         . '<input type="hidden" name="previous" value="' . escape($previous) . '">'
-        . new Section(title: 'add' === $func ? I18n::msg('tiptap_profile_add') : I18n::msg('tiptap_profile_edit', $profile->label), body: Html::raw($body))->render()
+        . new Section(title: 'add' === $func ? I18n::rawMsg('tiptap_profile_add') : I18n::rawMsg('tiptap_profile_edit', $profile->label), body: Html::raw($body))->render()
         . $builder
         . new Section(title: I18n::rawMsg('tiptap_usage'), body: Html::raw($usage), collapsible: true, collapsed: 'add' === $func)->render()
         . $buttons
