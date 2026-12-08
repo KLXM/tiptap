@@ -1121,6 +1121,33 @@ html.rex-tiptap-has-fullscreen {
     outline: none;
 }
 
+/* Markdown source on the page (inline.js toggleSource()): colours and font of the website, a light frame */
+.rex-tiptap-inline > .rex-tiptap-code {
+    --_text: currentColor;
+    --_muted: color-mix(in srgb, currentColor 60%, transparent);
+    border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.rex-tiptap-inline > .rex-tiptap-code .cm-scroller {
+    font-family: var(--_mono, ui-monospace, monospace);
+    font-size: .9em;
+}
+
+.rex-tiptap-inline .rex-tiptap-code-plain {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 12em;
+    padding: 12px 16px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: .9em/1.6 var(--_mono, ui-monospace, monospace);
+    field-sizing: content;
+    resize: vertical;
+}
+
 .rex-tiptap-float {
     position: fixed;
     z-index: var(--rex-tiptap-float-z, 2147483000);

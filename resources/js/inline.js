@@ -11,8 +11,8 @@ import {el, RexTiptapEditor} from './editor.js';
 import {t} from './i18n.js';
 import {icon} from './icons.js';
 
-/** Tools that need the box of the normal editor */
-const BOX_ONLY = ['source', 'fullscreen'];
+/** Tools that need the box of the normal editor (source: only Markdown, see toggleSource()) */
+const BOX_ONLY = ['fullscreen'];
 
 export class RexTiptapInline extends RexTiptapEditor {
     /**
@@ -25,7 +25,9 @@ export class RexTiptapInline extends RexTiptapEditor {
         const textarea = document.createElement('textarea');
         textarea.value = options.value ?? host.innerHTML;
         textarea.setAttribute('aria-label', options.label ?? '');
-        const toolbar = config.toolbar.map(group => group.filter(id => !BOX_ONLY.includes(id))).filter(group => group.length);
+        // source view on the page only for Markdown: HTML of the website may carry markup that only the profile knows
+        const boxOnly = 'markdown' === config.mode ? BOX_ONLY : [...BOX_ONLY, 'source'];
+        const toolbar = config.toolbar.map(group => group.filter(id => !boxOnly.includes(id))).filter(group => group.length);
         pending = options;
         super(host, textarea, {...config, toolbar, stickyToolbar: false, counter: false});
     }
@@ -207,6 +209,61 @@ export class RexTiptapInline extends RexTiptapEditor {
         }
         float.style.top = Math.max(8, Math.min(top, innerHeight - height - 8)) + 'px';
         float.style.left = Math.max(8, Math.min(rect.left, innerWidth - width - 8)) + 'px';
+    }
+
+    /**
+     * Markdown source in place of the formatted text: the code view sits in the element, changes are reported like
+     * those of the editor (rex-tiptap:change). Switching back takes the source into the editor.
+     */
+    async toggleSource() {
+        this.closeMenu(false);
+        this.toggleMore(false);
+        const dom = this.editor.view.dom;
+        if (this.sourceMode) {
+            this.codeView?.destroy();
+            this.codeView = null;
+            this.codeHost?.remove();
+            this.codeHost = null;
+            this.sourceMode = false;
+            dom.hidden = false;
+            this.root.classList.remove('is-source');
+            this.editor.commands.setContent(this.textarea.value, {contentType: 'markdown', emitUpdate: false});
+            this.sync();
+            this.editor.commands.focus();
+            this.update();
+            return;
+        }
+        this.sync();
+        this.sourceMode = true;
+        dom.hidden = true;
+        this.root.classList.add('is-source');
+        this.codeHost = el('div', {className: 'rex-tiptap-code'});
+        this.root.append(this.codeHost);
+        const report = value => {
+            this.textarea.value = value;
+            this.root.dispatchEvent(new CustomEvent('rex-tiptap:change', {bubbles: true, detail: {value, instance: this}}));
+        };
+        try {
+            const {createCodeView} = await import('./code.js');
+            this.codeView = createCodeView({
+                parent: this.codeHost,
+                doc: this.textarea.value,
+                mode: 'markdown',
+                label: t('sourceMarkdown'),
+                placeholder: this.config.placeholder,
+                onChange: report,
+            });
+            this.codeView.focus();
+        } catch (e) {
+            // without highlighting: a plain text field
+            console.warn('rex-tiptap: Quelltext-Ansicht ohne Auszeichnung', e);
+            const area = el('textarea', {className: 'rex-tiptap-code-plain', 'aria-label': t('sourceMarkdown')});
+            area.value = this.textarea.value;
+            area.addEventListener('input', () => report(area.value));
+            this.codeHost.append(area);
+            area.focus();
+        }
+        this.update();
     }
 
     update() {

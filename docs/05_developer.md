@@ -242,7 +242,9 @@ document.addEventListener('rex-tiptap:configure', e => {
 
 Für Bearbeiten im Kontext (z. B. fluid): Der Editor läuft auf einem Element der Seite statt in seinem eigenen Kasten.
 Das Element behält seine Klassen – es gilt die Typografie der Website –, die Werkzeugleiste schwebt darüber, solange
-der Text, die Leiste, ein Menü oder ein Dialog den Fokus hat. Quelltext und Vollbild entfallen.
+der Text, die Leiste, ein Menü oder ein Dialog den Fokus hat. Vollbild entfällt. „Quelltext“ gibt es nur bei
+Markdown-Profilen: Der Markdown-Text erscheint dann an derselben Stelle (in Farben und Schrift der Website), Änderungen
+meldet `rex-tiptap:change` wie gewohnt. Bei HTML-Profilen entfällt der Quelltext auf der Seite.
 
 ```js
 const instance = RexTiptap.inline(element, 'tiptap.news', {
