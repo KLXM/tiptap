@@ -213,7 +213,7 @@ if ('edit' === $func || 'add' === $func) {
     $buttons = '<div class="rex-form-actions">'
         . ($profile->isCode() ? $phpButton : '<button class="rex-button" data-variant="primary" type="submit">' . I18n::msg('tiptap_save') . '</button> '
             . '<button class="rex-button" type="submit" name="apply" value="1">' . I18n::msg('tiptap_apply') . '</button> ' . $phpButton)
-        . '<a class="rex-button" data-variant="link" href="' . Url::currentBackendPage() . '">' . I18n::msg('tiptap_cancel') . '</a>'
+        . '<a class="rex-button" data-variant="quiet" href="' . Url::currentBackendPage() . '">' . I18n::msg('tiptap_cancel') . '</a>'
         . '</div>';
 
     // profile from code: notice; generated PHP code to paste
@@ -257,7 +257,7 @@ if ('import_form' === $func) {
         . '<textarea class="rex-input" id="tt-import-json" name="import_json" rows="8" spellcheck="false"></textarea></div>'
         . '<label class="tt-b-check"><input type="checkbox" name="overwrite" value="1"> <span>' . I18n::msg('tiptap_import_overwrite') . '</span></label>'
         . '<div class="rex-form-actions"><button class="rex-button" data-variant="primary" type="submit">' . I18n::msg('tiptap_import') . '</button> '
-        . '<a class="rex-button" data-variant="link" href="' . Url::currentBackendPage() . '">' . I18n::msg('tiptap_cancel') . '</a></div>'
+        . '<a class="rex-button" data-variant="quiet" href="' . Url::currentBackendPage() . '">' . I18n::msg('tiptap_cancel') . '</a></div>'
         . '</form>';
     echo new Section(title: I18n::rawMsg('tiptap_import'), body: Html::raw($body))->render();
 

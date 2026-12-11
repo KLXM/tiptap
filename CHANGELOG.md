@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.19 – 2026-12-11
+
+- Profile: „Abbrechen“ nutzt die Knopf-Variante `quiet` – REDAXO-Core #6853 hat die Variante `link` entfernt.
+
 ## 1.0.0-beta.18 – 2026-12-08
 
 - Inline-Modus (Bearbeiten direkt auf der Seite, z. B. in fluid): Markdown-Profile haben jetzt die Taste „Quelltext“ in der schwebenden Werkzeugleiste. Sie wechselt an derselben Stelle zwischen formatierter Ansicht und Markdown-Quelltext, Änderungen im Quelltext werden wie gewohnt gemeldet (`rex-tiptap:change`). HTML-Profile zeigen die Taste auf der Seite weiterhin nicht.
