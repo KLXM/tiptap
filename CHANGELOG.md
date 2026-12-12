@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Profile und Demo: Beschriftungen stehen im Core jetzt immer über den Feldern (REDAXO-Core #6871), `data-layout="vertical"` entfällt.
+
 ## 1.0.0-beta.19 – 2026-12-11
 
 - Profile: „Abbrechen“ nutzt die Knopf-Variante `quiet` – REDAXO-Core #6853 hat die Variante `link` entfernt.

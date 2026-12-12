@@ -34,9 +34,9 @@ foreach (Profiles::all() as $p) {
 
 $form = '<form method="post" action="' . Url::currentBackendPage() . '">'
     . $csrf->getHiddenField()
-    . '<div class="rex-field" data-layout="vertical"><label class="rex-field-label" for="tt-demo-profile">' . I18n::msg('tiptap_profile') . '</label>'
+    . '<div class="rex-field"><label class="rex-field-label" for="tt-demo-profile">' . I18n::msg('tiptap_profile') . '</label>'
     . '<select class="rex-input" id="tt-demo-profile" name="profile" data-tiptap-reload>' . $options . '</select></div>'
-    . '<div class="rex-field" data-layout="vertical"><label class="rex-field-label" for="tt-demo-content">' . I18n::msg('tiptap_demo_content') . '</label>'
+    . '<div class="rex-field"><label class="rex-field-label" for="tt-demo-content">' . I18n::msg('tiptap_demo_content') . '</label>'
     . Tiptap::editor('content', $value, $profile, ['id' => 'tt-demo-content'])
     . '</div>'
     . '<div class="rex-form-actions"><button class="rex-button" data-variant="primary" type="submit">' . I18n::msg('tiptap_demo_submit') . '</button></div>'

@@ -174,15 +174,15 @@ if ('edit' === $func || 'add' === $func) {
         . '</code></pre>';
 
     $body = '<div class="tt-form-row">'
-        . '<div class="rex-field" data-layout="vertical"><label class="rex-field-label" for="tt-label">' . I18n::msg('tiptap_profile_label') . '</label>'
+        . '<div class="rex-field"><label class="rex-field-label" for="tt-label">' . I18n::msg('tiptap_profile_label') . '</label>'
         . '<input class="rex-input" id="tt-label" name="label" required maxlength="191" value="' . escape($profile->label) . '"></div>'
-        . '<div class="rex-field" data-layout="vertical"><label class="rex-field-label" for="tt-name">' . I18n::msg('tiptap_profile_name') . '</label>'
+        . '<div class="rex-field"><label class="rex-field-label" for="tt-name">' . I18n::msg('tiptap_profile_name') . '</label>'
         . '<input class="rex-input" id="tt-name" name="profile_name" required maxlength="129" pattern="[a-z0-9][a-z0-9_\-]*(\.[a-z0-9][a-z0-9_\-]*)?"' . ($isBuiltin || $profile->isCode() ? ' readonly' : '') . ' value="' . escape($profile->name) . '" aria-describedby="tt-name-hint">'
         . '<p id="tt-name-hint" class="rex-field-note">' . I18n::msg('tiptap_profile_name_hint') . '</p></div>'
         . '</div>'
-        . '<div class="rex-field" data-layout="vertical"><label class="rex-field-label" for="tt-desc">' . I18n::msg('tiptap_profile_description') . '</label>'
+        . '<div class="rex-field"><label class="rex-field-label" for="tt-desc">' . I18n::msg('tiptap_profile_description') . '</label>'
         . '<input class="rex-input" id="tt-desc" name="description" maxlength="1000" value="' . escape($profile->description) . '"></div>'
-        . '<fieldset class="rex-field" data-layout="vertical"><legend class="rex-field-label">' . I18n::msg('tiptap_mode') . '</legend><div class="tt-mode-switch">' . $modes . '</div></fieldset>';
+        . '<fieldset class="rex-field"><legend class="rex-field-label">' . I18n::msg('tiptap_mode') . '</legend><div class="tt-mode-switch">' . $modes . '</div></fieldset>';
 
     // media categories as upload target: [id, name with indentation]
     $mediaCategories = static function (): array {
@@ -251,9 +251,9 @@ if ('import_form' === $func) {
         . $csrf->getHiddenField()
         . '<input type="hidden" name="func" value="import">'
         . '<p>' . I18n::msg('tiptap_import_intro') . '</p>'
-        . '<div class="rex-field" data-layout="vertical"><label class="rex-field-label" for="tt-import-file">' . I18n::msg('tiptap_import_file') . '</label>'
+        . '<div class="rex-field"><label class="rex-field-label" for="tt-import-file">' . I18n::msg('tiptap_import_file') . '</label>'
         . '<input class="rex-input" type="file" id="tt-import-file" name="import_file" accept=".json,application/json"></div>'
-        . '<div class="rex-field" data-layout="vertical"><label class="rex-field-label" for="tt-import-json">' . I18n::msg('tiptap_import_paste') . '</label>'
+        . '<div class="rex-field"><label class="rex-field-label" for="tt-import-json">' . I18n::msg('tiptap_import_paste') . '</label>'
         . '<textarea class="rex-input" id="tt-import-json" name="import_json" rows="8" spellcheck="false"></textarea></div>'
         . '<label class="tt-b-check"><input type="checkbox" name="overwrite" value="1"> <span>' . I18n::msg('tiptap_import_overwrite') . '</span></label>'
         . '<div class="rex-form-actions"><button class="rex-button" data-variant="primary" type="submit">' . I18n::msg('tiptap_import') . '</button> '
