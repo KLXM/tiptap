@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.20 – 2026-12-12
 
 - Profile und Demo: Beschriftungen stehen im Core jetzt immer über den Feldern (REDAXO-Core #6871), `data-layout="vertical"` entfällt.
 
