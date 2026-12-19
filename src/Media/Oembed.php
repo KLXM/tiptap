@@ -2,10 +2,9 @@
 
 namespace Klxm\Tiptap\Media;
 
+use Klxm\Proxy\Proxy;
 use Klxm\Tiptap\TiptapAddon;
 use Redaxo\Core\Filesystem\File;
-use Symfony\Component\HttpClient\HttpClient;
-use Throwable;
 
 use function filemtime;
 use function in_array;
@@ -127,35 +126,29 @@ final class Oembed
         $endpoint = 'youtube' === $video['provider']
             ? 'https://www.youtube.com/oembed?format=json&url=' . rawurlencode(self::watchUrl($video))
             : 'https://vimeo.com/api/oembed.json?width=1280&url=' . rawurlencode(self::watchUrl($video));
-        try {
-            $client = HttpClient::create(['timeout' => 4, 'max_duration' => 6, 'max_redirects' => 2, 'headers' => ['User-Agent' => 'REDAXO tiptap']]);
-            $response = $client->request('GET', $endpoint);
-            if (200 !== $response->getStatusCode()) {
-                return null;
-            }
-            $data = $response->toArray(false);
-            $title = is_string($data['title'] ?? null) ? mb_substr($data['title'], 0, 300) : '';
-
-            // Thumbnail: high resolution for YouTube, otherwise the one from oEmbed (only from the known CDNs)
-            $thumbs = 'youtube' === $video['provider']
-                ? ['https://i.ytimg.com/vi/' . $video['id'] . '/maxresdefault.jpg', 'https://i.ytimg.com/vi/' . $video['id'] . '/hqdefault.jpg']
-                : [is_string($data['thumbnail_url'] ?? null) ? $data['thumbnail_url'] : ''];
-            foreach ($thumbs as $thumb) {
-                if (!preg_match('~^https://(i\.ytimg\.com|i\.vimeocdn\.com)/~', $thumb)) {
-                    continue;
-                }
-                $image = $client->request('GET', $thumb);
-                $type = $image->getHeaders(false)['content-type'][0] ?? '';
-                if (200 === $image->getStatusCode() && in_array($type, ['image/jpeg', 'image/jpg', 'image/webp', 'image/png'], true)) {
-                    File::put(self::path($key . '.jpg'), $image->getContent());
-                    break;
-                }
-            }
-
-            return ['title' => $title];
-        } catch (Throwable) {
+        // central proxy (klxm/proxy), source "video": allow list, size and type checks, cache shared with other addons
+        $data = Proxy::get($endpoint, 'video')?->json();
+        if (null === $data) {
             return null;
         }
+        $title = is_string($data['title'] ?? null) ? mb_substr($data['title'], 0, 300) : '';
+
+        // Thumbnail: high resolution for YouTube, otherwise the one from oEmbed (only from the known CDNs)
+        $thumbs = 'youtube' === $video['provider']
+            ? ['https://i.ytimg.com/vi/' . $video['id'] . '/maxresdefault.jpg', 'https://i.ytimg.com/vi/' . $video['id'] . '/hqdefault.jpg']
+            : [is_string($data['thumbnail_url'] ?? null) ? $data['thumbnail_url'] : ''];
+        foreach ($thumbs as $thumb) {
+            if (!preg_match('~^https://(i\.ytimg\.com|i\.vimeocdn\.com)/~', $thumb)) {
+                continue;
+            }
+            $image = Proxy::get($thumb, 'video');
+            if (null !== $image && in_array($image->contentType, ['image/jpeg', 'image/webp', 'image/png'], true)) {
+                File::put(self::path($key . '.jpg'), $image->body());
+                break;
+            }
+        }
+
+        return ['title' => $title];
     }
 
     private static function key(array $video): string

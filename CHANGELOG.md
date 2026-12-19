@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.21 – unveröffentlicht
+
+- Videos (oEmbed): Angaben und Vorschaubilder von YouTube und Vimeo kommen jetzt über das Basis-AddOn **klxm/proxy** (Quelle `video`) – Positivliste, gemeinsamer Cache, Pause bei Störungen.
+- **Verlangt** klxm/proxy.
+
 ## 1.0.0-beta.20 – 2026-12-12
 
 - Profile und Demo: Beschriftungen stehen im Core jetzt immer über den Feldern (REDAXO-Core #6871), `data-layout="vertical"` entfällt.

@@ -30,7 +30,8 @@
     },
     "require": {
         "php": "^8.5",
-        "redaxo/core": "^6.0@dev"
+        "redaxo/core": "^6.0@dev",
+        "klxm/proxy": "^1.0@dev"
     },
     "require-dev": {
         "redaxo/php-cs-fixer-config": "^3.1"
