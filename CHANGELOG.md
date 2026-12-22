@@ -1,9 +1,10 @@
 # Changelog
 
-## 1.0.0-beta.21 – unveröffentlicht
+## 1.0.0-beta.21 – 2026-12-22
 
 - **Gruppen für Formate:** Formate können eine Gruppe haben (`group`, z. B. „Schrift“, „Farbe“). Das Menü zeigt sie als Überschrift, Textformate einer Gruppe ersetzen sich gegenseitig, statt sich zu stapeln. Neuer Editor-Befehl `setInlineStyle(klasse, ersetzt)`.
 - **Farbkreise im Menü:** Formate können eine Farbe mitbringen (`swatch`: `#hex`, `rgb()`, `hsl()` oder `var(--name)`). Das Menü zeigt sie als gefüllten Kreis vor dem Eintrag – ohne `style`-Attribut, also CSP-tauglich.
+- Menüs werden so breit wie ihr längster Eintrag (bis 320 px), Bezeichnungen brechen nicht mehr unnötig um.
 - **CSS für Formate:** `StyleDefinition::stylesheets()` liefert CSS-Dateien, die der Editor im Backend und mit `Tiptap::assets()` lädt – Formate und ihre Vorschau im Menü sehen aus wie auf der Website.
 - Doku für Entwickler: Abschnitt „Gruppen und CSS“, mit Beispiel und dem Tipp, Formate auf CSS-Variablen des Designs zeigen zu lassen.
 - TipTap 3.35.3 (vorher 3.32.2), CodeMirror, Lezer und Lucide aktualisiert.
