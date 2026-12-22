@@ -95,6 +95,29 @@ final class ProfileStyles
     }
 
     /**
+     * Stylesheets of all style classes for the editor (see {@see StyleDefinition::stylesheets()}), without duplicates.
+     *
+     * @return list<string>
+     */
+    public static function stylesheets(): array
+    {
+        $out = [];
+        foreach (self::definitions() as [, $definition]) {
+            try {
+                foreach ($definition->stylesheets() as $url) {
+                    if ('' !== $url) {
+                        $out[$url] = $url;
+                    }
+                }
+            } catch (Throwable) {
+                // a broken class must not cripple the editor
+            }
+        }
+
+        return array_values($out);
+    }
+
+    /**
      * Names of the style classes that apply to a profile, for the backend.
      *
      * @return array<string, string> key => name

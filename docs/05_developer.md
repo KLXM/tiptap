@@ -25,6 +25,7 @@ Tiptap::assets(bool $withProfiles = false): string                             /
 Tiptap::profile(?string $name): Profile                                        // Profil oder „tiptap.default“
 Tiptap::register(Plugin $plugin): void                                         // Erweiterung anmelden
 #[AsTiptapStyles('präfix.name', 'Name', profiles: […])]                        // Formate für Profile anmelden
+// Format mit Gruppe: ['label' => 'Mono', 'class' => 'theme-mono', 'group' => 'Schrift'], CSS über stylesheets()
 ```
 
 Profile gehören am besten als Klasse in den Code, siehe [Profile als PHP-Klassen](04_code.md). Für Sonderfälle
@@ -201,7 +202,59 @@ Was dabei gilt:
   Klassennamen fallen weg, Markdown-Profile bekommen keine Formate.
 - **Die Leiste entscheidet das Profil:** Ein Format erscheint nur, wenn das Profil das Werkzeug dafür hat
   (`blockStyle`, `inlineStyle`, Listen, `link`).
-- **Das CSS bringt das AddOn mit:** Für die Darstellung auf der Website sorgt das AddOn selbst.
+- **Das CSS bringt das AddOn mit:** Für die Darstellung auf der Website sorgt das AddOn selbst, im Editor hilft
+  `stylesheets()` (siehe [Gruppen und CSS](#gruppen-und-css)).
+
+### Gruppen und CSS
+
+Zwei Angaben machen eigene Formate komfortabler:
+
+- **`group`** an einem Format (jede Art: Block-, Text-, Listen-, Linkformat). Das Menü zeigt die Gruppe als
+  Überschrift. **Textformate** einer Gruppe ersetzen sich gegenseitig, statt sich zu stapeln: Wer erst „Serif“ und dann
+  „Mono“ wählt, hat danach nur „Mono“. Formate ohne Gruppe verhalten sich wie bisher. Blockformate schließen sich ohnehin
+  gegenseitig aus, dort ordnet die Gruppe nur das Menü.
+- **`stylesheets()`** der Klasse liefert CSS-Dateien (URLs), die die Formate im Editor gestalten. Der Editor lädt sie im
+  Backend und mit `Tiptap::assets()` auf der Website. Dieselben Regeln gestalten auch die Vorschau im Menü: Jeder
+  Eintrag erscheint in seiner Schrift und Farbe. Auf der Website bindet das Theme sein CSS meist selbst ein, dort gibt
+  die Klasse dann nichts zurück.
+
+```php
+#[AsTiptapStyles('theme.text', 'Theme', profiles: ['tiptap.default'])]
+final class ThemeStyles extends StyleDefinition
+{
+    #[Override]
+    public function styles(): array
+    {
+        return [
+            'inlineStyles' => [
+                ['label' => 'Serif', 'class' => 'theme-serif', 'group' => 'Schrift'],
+                ['label' => 'Mono', 'class' => 'theme-mono', 'group' => 'Schrift'],
+                ['label' => 'Akzent', 'class' => 'theme-accent', 'group' => 'Farbe'],
+                ['label' => 'Gedämpft', 'class' => 'theme-muted', 'group' => 'Farbe'],
+            ],
+        ];
+    }
+
+    #[Override]
+    public function stylesheets(): array
+    {
+        // on the website the theme loads its CSS itself
+        return Core::isBackend() ? [Url::addonAssets('theme', 'text.css')] : [];
+    }
+}
+```
+
+**Tipp: CSS-Variablen statt fester Werte.** Zeigt eine Klasse auf eine Variable des Designs
+(`.theme-serif{font-family:var(--theme-font-serif)}`), ändert sich jeder so ausgezeichnete Text mit, wenn das Design
+die Variable ändert. Gespeichert wird nur die Klasse, nie ein Wert, und es gibt keine `style`-Attribute (CSP). fluid
+macht so aus den Schriften und Farben seines Style-Editors Textformate (`text.design` im Kit).
+
+Im Editor-Skript gibt es dafür den Befehl `setInlineStyle(klasse, ersetzt)`. Er setzt ein Textformat und entfernt die
+Klassen in `ersetzt`; noch einmal angewendet nimmt er das Format weg:
+
+```js
+el.editor.chain().focus().setInlineStyle('theme-mono', ['theme-serif']).run();
+```
 
 Wer HTML selbst filtert, fragt die erlaubten Klassen je Element ab:
 `Tiptap::profile('tiptap.fluid')->styleClasses('a')`. fluid macht das in seiner Ausgabe und meldet die Formate seiner

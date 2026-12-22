@@ -101,6 +101,10 @@ final class TiptapAddon extends Addon
             Asset::addJsFile($this->assetUrl('tiptap-loader.js'), [Asset::JS_DEFERED => true]);
             // plugins of addons that boot after this one (they require klxm/tiptap) – collected once all addons booted
             Extension::register('PACKAGES_INCLUDED', static function (): void {
+                // CSS of the text formats of addons and the project (StyleDefinition::stylesheets())
+                foreach (ProfileStyles::stylesheets() as $url) {
+                    Asset::addCssFile($url);
+                }
                 foreach (Registry::plugins() as $plugin) {
                     if ($plugin->style) {
                         Asset::addCssFile($plugin->style);

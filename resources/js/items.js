@@ -53,6 +53,22 @@ function alignItem(side) {
     };
 }
 
+/**
+ * Menu entries of formats, those with a `group` under a heading per group (in the order of their first format); formats
+ * without a group come first.
+ */
+function grouped(styles, entry) {
+    const groups = new Map([['', []]]);
+    for (const style of styles) {
+        const key = style.group ?? '';
+        groups.has(key) || groups.set(key, []);
+        groups.get(key).push(style);
+    }
+    return [...groups].flatMap(([group, list]) => list.length
+        ? [...(group ? [{separator: true}, {note: group}] : []), ...list.map(entry)]
+        : []);
+}
+
 /** Link formats (e.g. "as button") for the link at the cursor */
 function linkStyleEntries(editor, config) {
     const styles = config.linkStyles ?? [];
@@ -63,7 +79,7 @@ function linkStyleEntries(editor, config) {
     const set = value => editor.chain().focus().extendMarkRange('link').updateAttributes('link', {class: value}).run();
     return [
         {label: t('linkStyleNone'), radio: true, active: () => !current, run: () => set(null)},
-        ...styles.map(s => ({label: s.label, radio: true, active: () => current === s.class, run: () => set(current === s.class ? null : s.class)})),
+        ...grouped(styles, s => ({label: s.label, radio: true, active: () => current === s.class, run: () => set(current === s.class ? null : s.class)})),
         {separator: true},
     ];
 }
@@ -192,7 +208,7 @@ export const builtinItems = {
             const all = config.blockStyles.map(s => s.class);
             return [
                 {label: t('blockStyleNone'), radio: true, active: () => !all.some(c => blockHasClass(editor, c)), run: () => editor.chain().focus().setBlockClass(all, null).run()},
-                ...config.blockStyles.map(style => {
+                ...grouped(config.blockStyles, style => {
                     const target = nodeOfElement(style.element ?? 'p');
                     const types = [target.type];
                     return {
@@ -224,12 +240,15 @@ export const builtinItems = {
         enabled: ({config}) => config.inlineStyles.length > 0,
         menu: ({editor, config}) => [
             {label: t('inlineStyleNone'), radio: true, active: () => !editor.isActive('rexInlineStyle'), run: () => chain(editor).unsetMark('rexInlineStyle').run()},
-            ...config.inlineStyles.map(style => ({
+            ...grouped(config.inlineStyles, style => ({
                 label: style.label,
                 preview: style.class,
                 radio: true,
                 active: () => editor.isActive('rexInlineStyle', {class: style.class}),
-                run: () => chain(editor).toggleInlineStyle(style.class).run(),
+                // formats of a group replace each other, those without a group pile up as before
+                run: () => chain(editor).setInlineStyle(style.class, style.group
+                    ? config.inlineStyles.filter(s => s.group === style.group && s.class !== style.class).map(s => s.class)
+                    : []).run(),
             })),
         ],
     },

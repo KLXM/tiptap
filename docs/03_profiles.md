@@ -42,6 +42,9 @@ Werkzeuge anderer AddOns erscheinen in eigenen Bereichen.
   für `<h2>` macht den Block zur Überschrift und setzt die Klasse. Element `heading` gilt für jede Überschrift und
   behält ihre Ebene (ein Absatz wird zur ersten erlaubten Ebene).
 - **Textformate:** Bezeichnung und Klasse für `<span class="…">` um markierten Text.
+- **Gruppen** (`group`, in der Konfiguration oder per Klasse, siehe [Entwickler](05_developer.md#gruppen-und-css)):
+  Formate mit derselben Gruppe stehen im Menü unter einer Überschrift. Textformate einer Gruppe ersetzen sich
+  gegenseitig, etwa „Schrift“ oder „Farbe“: Ein Text hat dann eine Schrift und eine Farbe, nicht mehrere übereinander.
 - **Listen:**
   - **Zählweisen** nummerierter Listen: 1, a, A, i, I. Sie stehen als HTML-Attribut `type` an `<ol>` und brauchen
     kein CSS.

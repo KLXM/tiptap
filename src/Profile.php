@@ -326,7 +326,7 @@ final readonly class Profile
         return $out;
     }
 
-    /** @return list<array{label: string, class: string, element?: string, list?: string}> */
+    /** @return list<array{label: string, class: string, group?: string, element?: string, list?: string}> */
     private static function styles(mixed $styles, bool $block): array
     {
         if (!is_array($styles)) {
@@ -343,6 +343,11 @@ final readonly class Profile
                 continue;
             }
             $entry = ['label' => '' === $label ? $class : $label, 'class' => $class];
+            // optional group: shown as a heading in the menu; text formats of one group replace each other
+            $group = is_string($style['group'] ?? null) ? mb_substr(trim($style['group']), 0, 40) : '';
+            if ('' !== $group) {
+                $entry['group'] = $group;
+            }
             if ($block) {
                 // Block formats apply to paragraphs or specific elements
                 $element = is_string($style['element'] ?? null) ? $style['element'] : 'p';
@@ -354,7 +359,7 @@ final readonly class Profile
         return array_slice($out, 0, 50);
     }
 
-    /** @return list<array{label: string, class: string, media: string}> */
+    /** @return list<array{label: string, class: string, group?: string, media: string}> */
     private static function mediaStyles(mixed $styles): array
     {
         $out = [];
@@ -362,8 +367,12 @@ final readonly class Profile
             $style = is_array($raw) ? self::styles([$raw], false)[0] ?? null : null;
             if (null !== $style) {
                 $media = $raw['media'] ?? 'both';
-                $style['media'] = in_array($media, ['image', 'video', 'both'], true) ? $media : 'both';
-                $out[] = $style;
+                $entry = ['label' => $style['label'], 'class' => $style['class']];
+                if (isset($style['group'])) {
+                    $entry['group'] = $style['group'];
+                }
+                $entry['media'] = in_array($media, ['image', 'video', 'both'], true) ? $media : 'both';
+                $out[] = $entry;
             }
         }
 

@@ -175,6 +175,9 @@ final class Tiptap
 
         $html = '<link rel="stylesheet" href="' . escape($addon->assetUrl('tiptap.css')) . '">';
         $html .= '<script defer nonce="' . $nonce . '" src="' . escape($addon->assetUrl('tiptap-loader.js')) . '"></script>';
+        foreach (ProfileStyles::stylesheets() as $url) {
+            $html .= '<link rel="stylesheet" href="' . escape($url) . '">';
+        }
         foreach (Registry::plugins() as $plugin) {
             if (!$plugin->frontend) {
                 continue;

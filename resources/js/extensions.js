@@ -130,6 +130,27 @@ export const InlineStyle = Mark.create({
                 }
                 return commands.setMark(this.name, {class: klass});
             },
+            // Sets a format and removes the other formats of its group (`replaces`: their classes) – a text keeps one
+            // font, one color. Formats of other groups stay. Applied again, the format is removed.
+            setInlineStyle: (klass, replaces = []) => ({editor, state, tr, dispatch}) => {
+                const type = state.schema.marks[this.name];
+                const on = editor.isActive(this.name, {class: klass});
+                const drop = new Set(on ? [klass, ...replaces] : replaces);
+                const {from, to, empty} = tr.selection;
+                if (!dispatch) {
+                    return true;
+                }
+                if (empty) {
+                    const marks = (tr.storedMarks ?? state.selection.$from.marks()).filter(m => m.type !== type || !drop.has(m.attrs.class));
+                    tr.setStoredMarks(on ? marks : [...marks, type.create({class: klass})]);
+                    return true;
+                }
+                drop.forEach(c => tr.removeMark(from, to, type.create({class: c})));
+                if (!on) {
+                    tr.addMark(from, to, type.create({class: klass}));
+                }
+                return true;
+            },
         };
     },
 });
