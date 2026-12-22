@@ -46,22 +46,46 @@ public function output(): string
 
 Unter **Ausprobieren** lässt sich jedes Profil testen. Dort sieht man auch, was gespeichert und was ausgegeben wird.
 
-## Bedienung im Editor
+## Tastenkürzel
 
-| Aktion | Tastatur |
+Mac mit ⌘ (Cmd), Windows und Linux mit Strg. Ein Kürzel wirkt nur, wenn das Profil das Werkzeug hat.
+
+| Aktion | Mac | Windows / Linux |
+| --- | --- | --- |
+| Fett | ⌘ B | Strg + B |
+| Kursiv | ⌘ I | Strg + I |
+| Unterstrichen | ⌘ U | Strg + U |
+| Durchgestrichen | ⌘ ⇧ S | Strg + Umschalt + S |
+| Code im Text | ⌘ E | Strg + E |
+| Markieren (Hervorhebung) | ⌘ ⇧ H | Strg + Umschalt + H |
+| Hochgestellt | ⌘ . | Strg + . |
+| Tiefgestellt | ⌘ , | Strg + , |
+| Link einfügen oder bearbeiten | ⌘ K | Strg + K |
+| Absatz | ⌘ ⌥ 0 | Strg + Alt + 0 |
+| Überschrift 2, 3, 4 | ⌘ ⌥ 2 bis 4 | Strg + Alt + 2 bis 4 |
+| Aufzählung | ⌘ ⇧ 8 | Strg + Umschalt + 8 |
+| Nummerierte Liste | ⌘ ⇧ 7 | Strg + Umschalt + 7 |
+| Zitat | ⌘ ⇧ B | Strg + Umschalt + B |
+| In Listen einrücken / ausrücken | Tab / ⇧ Tab | Tab / Umschalt + Tab |
+| In Tabellen: nächste / vorige Zelle | Tab / ⇧ Tab | Tab / Umschalt + Tab |
+| Zeilenumbruch ohne neuen Absatz | ⇧ Enter | Umschalt + Enter |
+| Rückgängig | ⌘ Z | Strg + Z |
+| Wiederholen | ⌘ ⇧ Z | Strg + Y |
+| In die Werkzeugleiste | ⌥ F10 | Alt + F10 |
+| In der Werkzeugleiste bewegen | ← → Pos1 Ende | ← → Pos1 Ende |
+| Zurück in den Text, Menü schließen, Vollbild verlassen | Esc | Esc |
+| Kontextmenü (Tabelle, Liste, Bild, Link) | ⇧ F10 | Umschalt + F10 oder Kontextmenü-Taste |
+
+Markdown-Kürzel am Zeilenanfang: `## ` Überschrift, `- ` oder `1. ` Liste, `> ` Zitat.
+
+## Bedienung mit der Maus
+
+| Aktion | So geht es |
 | --- | --- |
-| Fett, kursiv, unterstrichen | Strg/⌘ + B, I, U |
-| Link | Werkzeug „Link“ |
-| Überschrift per Markdown-Kürzel | `## ` am Zeilenanfang |
-| Liste | `- ` oder `1. ` am Zeilenanfang |
-| Zitat | `> ` am Zeilenanfang |
-| Zeilenumbruch ohne neuen Absatz | Umschalt + Enter |
 | Link bearbeiten, öffnen, entfernen | Cursor in den Link (Leiste darunter) oder Rechtsklick |
-| Tabelle bearbeiten (Zeilen, Spalten, Zellen) | Rechtsklick in eine Zelle, Kontextmenü-Taste oder Umschalt + F10 |
+| Tabelle bearbeiten (Zeilen, Spalten, Zellen) | Rechtsklick in eine Zelle |
 | Liste ein-/ausrücken, umwandeln, aufheben, Zählweise (1, a, i …), Listenformat, erste Nummer | Rechtsklick in die Liste |
 | Überschrift-Ebene wechseln | Rechtsklick in die Überschrift |
 | Zitat aufheben, Trennlinie entfernen | Rechtsklick |
 | Menü des Browsers (z. B. Rechtschreibung) | Umschalt + Rechtsklick; im normalen Text bleibt es ohnehin |
 | Bild bearbeiten, Format, Größe | Rechtsklick aufs Bild |
-| In der Toolbar bewegen | ← → Pos1 Ende |
-| Menü schließen, Vollbild verlassen | Esc |

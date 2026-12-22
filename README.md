@@ -118,6 +118,24 @@ final class NewsProfile extends ProfileDefinition
 
 The documentation (German) is in the backend under **TipTap editor → Docs** and in [`docs/`](docs/).
 
+## Keyboard shortcuts
+
+| Action | Mac | Windows / Linux |
+| --- | --- | --- |
+| Bold, italic, underline | ⌘ B, I, U | Ctrl + B, I, U |
+| Strikethrough, code, highlight | ⌘ ⇧ S, ⌘ E, ⌘ ⇧ H | Ctrl + Shift + S, Ctrl + E, Ctrl + Shift + H |
+| Superscript, subscript | ⌘ . / ⌘ , | Ctrl + . / Ctrl + , |
+| Link | ⌘ K | Ctrl + K |
+| Paragraph, heading 2–4 | ⌘ ⌥ 0, ⌘ ⌥ 2–4 | Ctrl + Alt + 0, Ctrl + Alt + 2–4 |
+| Bullet list, numbered list, quote | ⌘ ⇧ 8, ⌘ ⇧ 7, ⌘ ⇧ B | Ctrl + Shift + 8, 7, B |
+| Indent / outdent (list), next cell (table) | Tab / ⇧ Tab | Tab / Shift + Tab |
+| Line break | ⇧ Enter | Shift + Enter |
+| Undo, redo | ⌘ Z, ⌘ ⇧ Z | Ctrl + Z, Ctrl + Y |
+| To the toolbar, back to the text | ⌥ F10, Esc | Alt + F10, Esc |
+| Context menu | ⇧ F10 | Shift + F10 |
+
+A shortcut only works if the profile has the tool. Full list (German): [docs/01_start.md](docs/01_start.md#tastenkürzel).
+
 ## Development
 
 ```bash

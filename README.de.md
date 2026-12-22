@@ -121,6 +121,24 @@ final class NewsProfile extends ProfileDefinition
 }
 ```
 
+## Tastenkürzel
+
+| Aktion | Mac | Windows / Linux |
+| --- | --- | --- |
+| Fett, kursiv, unterstrichen | ⌘ B, I, U | Strg + B, I, U |
+| Durchgestrichen, Code, Markieren | ⌘ ⇧ S, ⌘ E, ⌘ ⇧ H | Strg + Umschalt + S, Strg + E, Strg + Umschalt + H |
+| Hochgestellt, tiefgestellt | ⌘ . / ⌘ , | Strg + . / Strg + , |
+| Link | ⌘ K | Strg + K |
+| Absatz, Überschrift 2–4 | ⌘ ⌥ 0, ⌘ ⌥ 2–4 | Strg + Alt + 0, Strg + Alt + 2–4 |
+| Aufzählung, nummerierte Liste, Zitat | ⌘ ⇧ 8, ⌘ ⇧ 7, ⌘ ⇧ B | Strg + Umschalt + 8, 7, B |
+| Einrücken / ausrücken (Liste), nächste Zelle (Tabelle) | Tab / ⇧ Tab | Tab / Umschalt + Tab |
+| Zeilenumbruch | ⇧ Enter | Umschalt + Enter |
+| Rückgängig, wiederholen | ⌘ Z, ⌘ ⇧ Z | Strg + Z, Strg + Y |
+| In die Werkzeugleiste, zurück in den Text | ⌥ F10, Esc | Alt + F10, Esc |
+| Kontextmenü | ⇧ F10 | Umschalt + F10 |
+
+Alle Kürzel mit Erklärung: [Einstieg → Tastenkürzel](docs/01_start.md#tastenkürzel).
+
 ## Doku
 
 Die Doku steht im Backend unter **TipTap-Editor → Doku** und in [`docs/`](docs/):

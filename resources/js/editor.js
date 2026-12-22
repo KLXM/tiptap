@@ -1,6 +1,6 @@
 /* Editor instance: TipTap + toolbar + dialogs, bound to a textarea */
 
-import {Editor, mergeAttributes} from '@tiptap/core';
+import {Editor, Extension, mergeAttributes} from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import {Markdown} from '@tiptap/markdown';
 import {CharacterCount, Placeholder} from '@tiptap/extensions';
@@ -265,7 +265,41 @@ export class RexTiptapEditor {
         // Files via drag/paste → media pool (always intercept so the browser doesn't open the file)
         extensions.push(rexUpload(this));
         extensions.push(...registry.pluginExtensions(this.ctx()));
+        extensions.push(this.keys());
         return extensions;
+    }
+
+    // Shortcuts of the editor itself (the marks and nodes bring their own, see docs „Tastenkürzel“).
+    // Handled keys are preventDefault-ed by ProseMirror, so global handlers (e.g. a command palette
+    // on Mod-k) can skip them via event.defaultPrevented.
+    keys() {
+        const ui = this;
+        return Extension.create({
+            name: 'rexKeys',
+            addKeyboardShortcuts() {
+                const keys = {
+                    // Alt+F10: into the toolbar (as in other editors), Esc goes back into the text
+                    'Alt-F10': () => ui.focusToolbar(),
+                };
+                if (ui.has('link')) {
+                    keys['Mod-k'] = () => {
+                        ui.linkDialog();
+                        return true;
+                    };
+                }
+                return keys;
+            },
+        });
+    }
+
+    focusToolbar() {
+        const list = this.buttons.map(b => b.btn).filter(b => !b.disabled && b.getClientRects().length);
+        if (!list.length) {
+            return false;
+        }
+        const target = list.find(b => '0' === b.getAttribute('tabindex')) ?? list[0];
+        target.focus();
+        return true;
     }
 
     createEditor() {
@@ -501,6 +535,12 @@ export class RexTiptapEditor {
     /* ---------- Keyboard in the toolbar (roving tabindex) ---------- */
 
     toolbarKeydown(e) {
+        if ('Escape' === e.key && !this.openMenu && !e.target.closest('[role="menu"]')) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.editor.commands.focus();
+            return;
+        }
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || e.target.closest('[role="menu"]')) {
             return;
         }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.22 – unveröffentlicht
+
+- **Tastenkürzel:** Strg/⌘ + K öffnet die Link-Auswahl (bisher öffnete im Backend die Befehlspalette von quickbar). Alt + F10 springt in die Werkzeugleiste, Esc von dort zurück in den Text.
+- Doku: Tabelle aller Tastenkürzel für Mac und Windows (Einstieg → Tastenkürzel, Kurzfassung im README), jedes Kürzel im Browser geprüft.
+
 ## 1.0.0-beta.21 – 2026-12-22
 
 - **Gruppen für Formate:** Formate können eine Gruppe haben (`group`, z. B. „Schrift“, „Farbe“). Das Menü zeigt sie als Überschrift, Textformate einer Gruppe ersetzen sich gegenseitig, statt sich zu stapeln. Neuer Editor-Befehl `setInlineStyle(klasse, ersetzt)`.
