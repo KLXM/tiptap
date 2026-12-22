@@ -253,6 +253,15 @@ i.rex-tiptap-icon {
     margin: 0;
 }
 
+/* filled circle in the color of a format (`swatch`) */
+.rex-tiptap-menu-swatch {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent);
+}
+
 .rex-tiptap-menu-check {
     display: inline-flex;
     width: 18px;

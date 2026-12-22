@@ -45,6 +45,7 @@ Werkzeuge anderer AddOns erscheinen in eigenen Bereichen.
 - **Gruppen** (`group`, in der Konfiguration oder per Klasse, siehe [Entwickler](05_developer.md#gruppen-und-css)):
   Formate mit derselben Gruppe stehen im Menü unter einer Überschrift. Textformate einer Gruppe ersetzen sich
   gegenseitig, etwa „Schrift“ oder „Farbe“: Ein Text hat dann eine Schrift und eine Farbe, nicht mehrere übereinander.
+- **Farbkreise** (`swatch`, z. B. `#C2410C`): Das Menü zeigt die Farbe als gefüllten Kreis vor dem Eintrag.
 - **Listen:**
   - **Zählweisen** nummerierter Listen: 1, a, A, i, I. Sie stehen als HTML-Attribut `type` an `<ol>` und brauchen
     kein CSS.

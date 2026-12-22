@@ -79,7 +79,7 @@ function linkStyleEntries(editor, config) {
     const set = value => editor.chain().focus().extendMarkRange('link').updateAttributes('link', {class: value}).run();
     return [
         {label: t('linkStyleNone'), radio: true, active: () => !current, run: () => set(null)},
-        ...grouped(styles, s => ({label: s.label, radio: true, active: () => current === s.class, run: () => set(current === s.class ? null : s.class)})),
+        ...grouped(styles, s => ({label: s.label, swatch: s.swatch, radio: true, active: () => current === s.class, run: () => set(current === s.class ? null : s.class)})),
         {separator: true},
     ];
 }
@@ -214,6 +214,7 @@ export const builtinItems = {
                     return {
                         label: style.label,
                         preview: style.class,
+                        swatch: style.swatch,
                         radio: true,
                         active: () => blockHasClass(editor, style.class, types),
                         run: () => {
@@ -243,6 +244,7 @@ export const builtinItems = {
             ...grouped(config.inlineStyles, style => ({
                 label: style.label,
                 preview: style.class,
+                swatch: style.swatch,
                 radio: true,
                 active: () => editor.isActive('rexInlineStyle', {class: style.class}),
                 // formats of a group replace each other, those without a group pile up as before

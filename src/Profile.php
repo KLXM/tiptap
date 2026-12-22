@@ -41,6 +41,9 @@ use const PHP_INT_MAX;
 final readonly class Profile
 {
     /** Name, optionally with a prefix before a dot – profiles from code: `tiptap.news` */
+    /** Colors allowed for `swatch` of a format: hex, rgb()/hsl() or var(--name) */
+    public const string SWATCH_PATTERN = '/^(#[0-9a-fA-F]{3,8}|(rgb|hsl)a?\\([0-9.,%\\s\\/]+\\)|var\\(--[a-zA-Z0-9_-]+\\))$/';
+
     public const string NAME_PATTERN = '/^[a-z0-9][a-z0-9_-]{0,63}(\.[a-z0-9][a-z0-9_-]{0,63})?$/';
 
     /** Aspect ratios for videos (fixed classes, CSS in assets/tiptap-media.css) */
@@ -326,7 +329,7 @@ final readonly class Profile
         return $out;
     }
 
-    /** @return list<array{label: string, class: string, group?: string, element?: string, list?: string}> */
+    /** @return list<array{label: string, class: string, group?: string, swatch?: string, element?: string, list?: string}> */
     private static function styles(mixed $styles, bool $block): array
     {
         if (!is_array($styles)) {
@@ -348,6 +351,11 @@ final readonly class Profile
             if ('' !== $group) {
                 $entry['group'] = $group;
             }
+            // optional color for a filled circle in the menu: hex, rgb()/hsl() or a CSS variable
+            $swatch = is_string($style['swatch'] ?? null) ? trim($style['swatch']) : '';
+            if (1 === preg_match(self::SWATCH_PATTERN, $swatch)) {
+                $entry['swatch'] = $swatch;
+            }
             if ($block) {
                 // Block formats apply to paragraphs or specific elements
                 $element = is_string($style['element'] ?? null) ? $style['element'] : 'p';
@@ -359,7 +367,7 @@ final readonly class Profile
         return array_slice($out, 0, 50);
     }
 
-    /** @return list<array{label: string, class: string, group?: string, media: string}> */
+    /** @return list<array{label: string, class: string, group?: string, swatch?: string, media: string}> */
     private static function mediaStyles(mixed $styles): array
     {
         $out = [];
@@ -370,6 +378,9 @@ final readonly class Profile
                 $entry = ['label' => $style['label'], 'class' => $style['class']];
                 if (isset($style['group'])) {
                     $entry['group'] = $style['group'];
+                }
+                if (isset($style['swatch'])) {
+                    $entry['swatch'] = $style['swatch'];
                 }
                 $entry['media'] = in_array($media, ['image', 'video', 'both'], true) ? $media : 'both';
                 $out[] = $entry;

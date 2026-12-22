@@ -213,6 +213,9 @@ Zwei Angaben machen eigene Formate komfortabler:
   Überschrift. **Textformate** einer Gruppe ersetzen sich gegenseitig, statt sich zu stapeln: Wer erst „Serif“ und dann
   „Mono“ wählt, hat danach nur „Mono“. Formate ohne Gruppe verhalten sich wie bisher. Blockformate schließen sich ohnehin
   gegenseitig aus, dort ordnet die Gruppe nur das Menü.
+- **`swatch`** an einem Format: eine Farbe, die das Menü als gefüllten Kreis vor den Eintrag setzt – praktisch für
+  Farbformate, besonders wenn das CSS des Themes im Backend fehlt. Erlaubt sind `#hex`, `rgb()`/`hsl()` und
+  `var(--name)` (`Profile::SWATCH_PATTERN`); andere Werte fallen weg.
 - **`stylesheets()`** der Klasse liefert CSS-Dateien (URLs), die die Formate im Editor gestalten. Der Editor lädt sie im
   Backend und mit `Tiptap::assets()` auf der Website. Dieselben Regeln gestalten auch die Vorschau im Menü: Jeder
   Eintrag erscheint in seiner Schrift und Farbe. Auf der Website bindet das Theme sein CSS meist selbst ein, dort gibt
@@ -229,7 +232,7 @@ final class ThemeStyles extends StyleDefinition
             'inlineStyles' => [
                 ['label' => 'Serif', 'class' => 'theme-serif', 'group' => 'Schrift'],
                 ['label' => 'Mono', 'class' => 'theme-mono', 'group' => 'Schrift'],
-                ['label' => 'Akzent', 'class' => 'theme-accent', 'group' => 'Farbe'],
+                ['label' => 'Akzent', 'class' => 'theme-accent', 'group' => 'Farbe', 'swatch' => '#C2410C'],
                 ['label' => 'Gedämpft', 'class' => 'theme-muted', 'group' => 'Farbe'],
             ],
         ];

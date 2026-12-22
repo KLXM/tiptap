@@ -566,6 +566,12 @@ export class RexTiptapEditor {
             if (entry.icon) {
                 mi.append(icon(entry.icon));
             }
+            if (entry.swatch) {
+                // filled circle in the color of the format; set via CSSOM, so no style attribute (CSP)
+                const swatch = el('span', {className: 'rex-tiptap-menu-swatch', 'aria-hidden': 'true'});
+                swatch.style.backgroundColor = entry.swatch;
+                mi.append(swatch);
+            }
             const text = el('span', {className: 'rex-tiptap-menu-label', text: entry.label});
             if (entry.preview) {
                 // Preview of the style with its class
