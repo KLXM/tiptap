@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.23 – unveröffentlicht
+
+- An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): Skripte auf der Website und Profile hängen an `ResponseOutputFilter` und `AddonsBooted`. **Verlangt** REDAXO-Core 6.x ab #6906.
+
 ## 1.0.0-beta.22 – 2026-12-23
 
 - **Tastenkürzel:** Strg/⌘ + K öffnet die Link-Auswahl (bisher öffnete im Backend die Befehlspalette von quickbar). Alt + F10 springt in die Werkzeugleiste, Esc von dort zurück in den Text.

@@ -6,6 +6,7 @@ use Klxm\Tiptap\Media\HtmlEmbed;
 use Klxm\Tiptap\Media\Oembed;
 use Override;
 use Redaxo\Core\Addon\Addon;
+use Redaxo\Core\Addon\ExtensionPoint\AddonsBooted;
 use Redaxo\Core\Addon\OwnedSchema;
 use Redaxo\Core\Backend\MainPage;
 use Redaxo\Core\Backend\Page;
@@ -16,6 +17,7 @@ use Redaxo\Core\Database\Table;
 use Redaxo\Core\ExtensionPoint\Extension;
 use Redaxo\Core\ExtensionPoint\ExtensionLevel;
 use Redaxo\Core\ExtensionPoint\ExtensionPoint;
+use Redaxo\Core\Http\ExtensionPoint\ResponseOutputFilter;
 use Redaxo\Core\Http\Request;
 use Redaxo\Core\Http\Response;
 use Redaxo\Core\Security\ContentSecurityPolicy;
@@ -100,7 +102,7 @@ final class TiptapAddon extends Addon
             Asset::addCssFile($this->assetUrl('tiptap.css'));
             Asset::addJsFile($this->assetUrl('tiptap-loader.js'), [Asset::JS_DEFERED => true]);
             // plugins of addons that boot after this one (they require klxm/tiptap) – collected once all addons booted
-            Extension::register('PACKAGES_INCLUDED', static function (): void {
+            Extension::register(AddonsBooted::class, static function (): void {
                 // CSS of the text formats of addons and the project (StyleDefinition::stylesheets())
                 foreach (ProfileStyles::stylesheets() as $url) {
                     Asset::addCssFile($url);
@@ -120,7 +122,7 @@ final class TiptapAddon extends Addon
             }
         }
 
-        Extension::register('OUTPUT_FILTER', function (ExtensionPoint $ep): string {
+        Extension::register(ResponseOutputFilter::class, function (ExtensionPoint $ep): string {
             $html = (string) $ep->subject;
             $inject = '';
             // Frontend: load the scripts automatically as soon as an editor is on the page (YForm form, module …)
