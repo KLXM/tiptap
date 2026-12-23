@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-beta.22 – unveröffentlicht
+## 1.0.0-beta.22 – 2026-12-23
 
 - **Tastenkürzel:** Strg/⌘ + K öffnet die Link-Auswahl (bisher öffnete im Backend die Befehlspalette von quickbar). Alt + F10 springt in die Werkzeugleiste, Esc von dort zurück in den Text.
 - Doku: Tabelle aller Tastenkürzel für Mac und Windows (Einstieg → Tastenkürzel, Kurzfassung im README), jedes Kürzel im Browser geprüft.
