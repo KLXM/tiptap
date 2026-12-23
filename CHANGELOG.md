@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-beta.23 – unveröffentlicht
+## 1.0.0-beta.23 – 2026-12-23
 
 - An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): Skripte auf der Website und Profile hängen an `ResponseOutputFilter` und `AddonsBooted`. **Verlangt** REDAXO-Core 6.x ab #6906.
 
