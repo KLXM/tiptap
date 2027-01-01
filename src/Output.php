@@ -30,6 +30,7 @@ use function str_starts_with;
 use function trim;
 
 use const ENT_QUOTES;
+use const PHP_URL_HOST;
 use const PHP_URL_PATH;
 
 /**
@@ -53,7 +54,23 @@ final class Output
             $html = HtmlEmbed::resolve($html);
         }
 
-        return self::resolve($html, (bool) ($profile->config['embed']['consent'] ?? true));
+        // accessibility: images in links and figures need the alt texts from the media pool, link names the targets
+        // before they become addresses (Accessibility)
+        $html = Accessibility::images(self::resolveMedia($html), self::linkName(...));
+        $html = self::resolveOembed(self::resolveLinks($html), (bool) ($profile->config['embed']['consent'] ?? true));
+
+        return Accessibility::tables(Accessibility::links($html, self::text('tiptap_a11y_new_window'), 'rex-sr-only', self::text('tiptap_a11y_file')));
+    }
+
+    /** Name of a link target for an image-only link without alt text: page name, otherwise the host of the address */
+    private static function linkName(string $href): ?string
+    {
+        if (preg_match('~^redaxo://(\d+)(?:-(\d+))?~', $href, $m)) {
+            return Article::get((int) $m[1], isset($m[2]) && '' !== $m[2] ? (int) $m[2] : null)?->name;
+        }
+        $host = (string) parse_url($href, PHP_URL_HOST);
+
+        return '' !== $host ? (string) preg_replace('~^www\.~', '', $host) : null;
     }
 
     /**

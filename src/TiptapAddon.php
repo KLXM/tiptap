@@ -142,7 +142,7 @@ final class TiptapAddon extends Addon
             }
             // videos, YouTube/Vimeo placeholders, HTML embeds with consent: their styles and script
             if (!Core::isBackend() && !str_contains($html, 'tiptap-media.js')
-                && (str_contains($html, 'rex-oembed') || str_contains($html, 'rex-embed-consent') || str_contains($html, 'rex-ratio-') || str_contains($html, 'rex-video'))) {
+                && (str_contains($html, 'rex-oembed') || str_contains($html, 'rex-embed-consent') || str_contains($html, 'rex-ratio-') || str_contains($html, 'rex-video') || str_contains($html, 'class="rex-sr-only"'))) {
                 $html = $this->injectMediaAssets($html);
             }
 
