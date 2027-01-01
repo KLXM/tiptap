@@ -32,6 +32,9 @@ Ein AddOn von [KLXM Crossmedia](https://klxm.de). · [English](README.md)
   - HTML-Embeds: geschützter Block für eigenes HTML/JS, den das Bearbeiten nicht zerstört. Freigeben dürfen nur
     Benutzer mit dem Recht „HTML-Embeds“ (Signatur des Servers), Skripte bekommen den Nonce der Antwort, optional
     erst nach Einwilligung.
+- **Barrierefrei von selbst:** Hinweise beim Schreiben (vage Linktexte, Überschriftenebenen, Tabellen ohne Kopfzeile,
+  fehlende Alternativtexte); die Ausgabe ergänzt Hinweise für neue Fenster und Dateien, `alt=""` für Bilder in Links mit
+  Text und `scope` für Kopfzellen (`Klxm\Tiptap\Accessibility`).
 - **Listen:** Zählweise je Ebene (1, a, A, i, I), Startnummer, gegliedert (1.1, 1.2) per Vorlage.
 - **Kontextmenüs** für Tabellen, Listen, Bilder, Links und Überschriften. Dazu kommt eine **Link-Leiste**, die das
   Ziel lesbar anzeigt.

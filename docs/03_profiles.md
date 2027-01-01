@@ -77,6 +77,7 @@ Werkzeuge anderer AddOns erscheinen in eigenen Bereichen.
   - Klebende Toolbar.
   - Klasse des Inhaltsbereichs.
   - Einfügen nur als Text.
+  - Hinweise zur Barrierefreiheit unter dem Text (`a11yHints`, Voreinstellung an, siehe [Nutzung](02_usage.md#barrierefreiheit)).
 
 Alle Klassen gelten als Allowlist. Was nicht im Profil steht, entfernt der Editor beim Einfügen und der Server beim
 Speichern.
@@ -130,7 +131,8 @@ das zugehörige AddOn installiert ist.
                 "counter": true,
                 "stickyToolbar": true,
                 "contentClass": "",
-                "pasteText": false
+                "pasteText": false,
+                "a11yHints": true
             }
         }
     ]

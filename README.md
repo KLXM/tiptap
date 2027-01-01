@@ -31,6 +31,9 @@ An addon by [KLXM Crossmedia](https://klxm.de). · [Deutsch](README.de.md)
   - HTML embeds: a protected block for custom HTML/JS that editing cannot break. Only users with the permission
     “HTML embeds” can approve code (server signature), scripts get the nonce of the response, optionally behind
     consent.
+- **Accessible by default:** hints while writing (vague link texts, heading levels, tables without header row,
+  missing alt texts); the output adds notices for new windows and files, `alt=""` for images in links with text and
+  `scope` for header cells (`Klxm\Tiptap\Accessibility`).
 - **Lists:** numbering per level (1, a, A, i, I), start number, outline numbering (1.1, 1.2) via preset.
 - **Context menus** for tables, lists, images, links and headings, plus a **link bar** showing the target in plain
   words.

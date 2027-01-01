@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0-beta.25 – unveröffentlicht
+
+- **Barrierefreie Ausgabe von selbst** (WCAG 2.2, BITV 2.0): `Tiptap::render()` korrigiert, was das Markup schon sagt, ohne sichtbaren Text zu ändern – neue Klasse `Klxm\Tiptap\Accessibility`, auch für andere AddOns:
+  - Links in neuem Fenster bekommen einen versteckten Hinweis „(öffnet in neuem Tab)“ und `rel="noopener"`.
+  - Links auf Dateien (PDF, Office, ZIP …) nennen Typ und Größe (aus dem Medienpool) versteckt im Linknamen, wenn der Text sie nicht schon enthält.
+  - Bild und Text in einem Link: Das Bild bekommt `alt=""`, der Text benennt den Link (Technik H2). Ein Bild als einziger Inhalt eines Links behält seinen Alternativtext; fehlt er, kommt er aus dem Titel des Links oder dem Namen der Zielseite (F89).
+  - Ein Alternativtext, der die Bildunterschrift wiederholt, wird leer (keine doppelte Ansage).
+  - Kopfzellen von Tabellen bekommen `scope` (erste Zeile Spalte, sonst Zeile).
+  - `Accessibility::headings()` bringt Überschriften in eine Reihenfolge ohne Sprünge, auf Wunsch mit genau einer `h1` (nutzt fluid für die ganze Seite).
+  - Die Klasse `rex-sr-only` für versteckten Text steht in `tiptap-media.css`, das die Website dann lädt.
+- **Hinweise beim Schreiben:** Unter dem Text zeigt eine dezente, zugeklappte Zeile, was einen Blick braucht – Linktexte wie „hier“ oder „mehr“, übersprungene Überschriftenebenen, leere Überschriften, Tabellen ohne Kopfzeile, Bilder ohne Alternativtext (externe Adresse). „Zeigen“ springt zur Stelle. Auch beim Bearbeiten auf der Website (unter der schwebenden Werkzeugleiste). Abschalten je Profil mit `a11yHints: false`.
+- **Link-Dialog:** weist auf vage Linktexte hin und sagt, was die Website von selbst ergänzt (Dateityp und -größe, Hinweis auf neues Fenster).
+
 ## 1.0.0-beta.24 – 2027-01-01
 
 - **Definitionslisten** (`<dl>`, `<dt>`, `<dd>`): neues Werkzeug „Definitionsliste“ für Begriffe mit Erklärung, z. B. Glossar oder FAQ. Markierte Absätze werden abwechselnd Begriff und Erklärung; ein einzelner Absatz wird der Begriff, danach geht es mit der Erklärung weiter. Enter wechselt zwischen Begriff und Erklärung, Enter in einer leeren letzten Zeile verlässt die Liste, Tab tauscht Begriff und Erklärung. Rechtsklick: tauschen oder die Liste in Absätze auflösen. Nur in HTML-Profilen (Markdown kennt keine Definitionslisten); im Builder unter „Block“ und in der Vorlage „Voll“.

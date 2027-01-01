@@ -41,6 +41,43 @@ aktuelle Adresse, Links auf Offline-Artikel werden zu `#`.
 Auch ohne `render()` löst das AddOn interne Links im Frontend per `OUTPUT_FILTER` auf. Die Einstellung dafür
 heißt `resolve_links` und ist voreingestellt aktiv.
 
+## Barrierefreiheit
+
+Der Editor und die Ausgabe helfen, ohne dass die Redaktion Regeln kennen muss (WCAG 2.2, EN 301 549, BITV 2.0).
+
+**Beim Schreiben** zeigt eine zugeklappte Zeile unter dem Text Hinweise – nie blockierend:
+
+- Linktexte, die nicht sagen, wohin sie führen („hier“, „mehr“, „weiterlesen“, „click here“),
+- übersprungene Überschriftenebenen (z. B. Überschrift 4 direkt nach 2) und leere Überschriften,
+- Tabellen ohne Kopfzeile (neue Tabellen haben sie von Anfang an),
+- Bilder mit externer Adresse ohne Alternativtext (Bilder aus dem Medienpool holen ihn von dort).
+
+„Zeigen“ springt zur Stelle. Der Link-Dialog sagt dazu, was die Website von selbst ergänzt. Abschalten je Profil mit
+`a11yHints: false`.
+
+**In der Ausgabe** (`Tiptap::render()`) korrigiert `Klxm\Tiptap\Accessibility` sicher, was das Markup schon sagt:
+
+| Fall | Ausgabe |
+|---|---|
+| Link mit `target="_blank"` | versteckter Hinweis „(öffnet in neuem Tab)“, `rel="noopener"` |
+| Link auf PDF, Office, ZIP … | Typ und Größe versteckt im Linknamen, z. B. „(PDF, 1,2 MB)“ |
+| Bild und Text im selben Link | Bild `alt=""` – der Text benennt den Link (H2) |
+| Bild als einziger Linkinhalt ohne Alternativtext | Titel des Links bzw. Name der Zielseite als `alt` (F89) |
+| Alternativtext = Bildunterschrift | `alt=""` |
+| Kopfzellen einer Tabelle | `scope="col"` in der ersten Zeile, sonst `scope="row"` |
+
+Andere AddOns nutzen dieselben Korrekturen für ihre Ausgabe:
+
+```php
+use Klxm\Tiptap\Accessibility;
+
+$html = Accessibility::fix($html);                   // Links, Bilder, Tabellen
+$html = Accessibility::headings($html, 2, true);     // Ebenen ohne Sprünge, höchstens eine h1
+```
+
+Der versteckte Text trägt die Klasse `rex-sr-only` (in `tiptap-media.css`); `fix()` nimmt auch eine eigene Klasse,
+z. B. `sr-only` des Themes.
+
 ## Bilder
 
 Bilder aus dem Medienpool werden mit einem Verweis auf die Datei gespeichert:
