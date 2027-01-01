@@ -68,6 +68,8 @@ Mac mit ⌘ (Cmd), Windows und Linux mit Strg. Ein Kürzel wirkt nur, wenn das P
 | Zitat | ⌘ ⇧ B | Strg + Umschalt + B |
 | In Listen einrücken / ausrücken | Tab / ⇧ Tab | Tab / Umschalt + Tab |
 | In Tabellen: nächste / vorige Zelle | Tab / ⇧ Tab | Tab / Umschalt + Tab |
+| In Definitionslisten: Begriff ↔ Erklärung | Tab | Tab |
+| Definitionsliste: neue Zeile (Begriff → Erklärung → Begriff), leere letzte Zeile verlässt die Liste | Enter | Enter |
 | Zeilenumbruch ohne neuen Absatz | ⇧ Enter | Umschalt + Enter |
 | Rückgängig | ⌘ Z | Strg + Z |
 | Wiederholen | ⌘ ⇧ Z | Strg + Y |
@@ -86,6 +88,6 @@ Markdown-Kürzel am Zeilenanfang: `## ` Überschrift, `- ` oder `1. ` Liste, `> 
 | Tabelle bearbeiten (Zeilen, Spalten, Zellen) | Rechtsklick in eine Zelle |
 | Liste ein-/ausrücken, umwandeln, aufheben, Zählweise (1, a, i …), Listenformat, erste Nummer | Rechtsklick in die Liste |
 | Überschrift-Ebene wechseln | Rechtsklick in die Überschrift |
-| Zitat aufheben, Trennlinie entfernen | Rechtsklick |
+| Zitat aufheben, Trennlinie entfernen, Definitionsliste auflösen | Rechtsklick |
 | Menü des Browsers (z. B. Rechtschreibung) | Umschalt + Rechtsklick; im normalen Text bleibt es ohnehin |
 | Bild bearbeiten, Format, Größe | Rechtsklick aufs Bild |

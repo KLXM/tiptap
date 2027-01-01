@@ -85,7 +85,7 @@ const t = key => T[lang][key] ?? T.en[key] ?? key;
 const PRESETS = {
     presetMinimal: [['bold', 'italic'], ['bulletList', 'orderedList'], ['link', 'unlink'], ['undo', 'redo']],
     presetStandard: [['undo', 'redo'], ['heading'], ['bold', 'italic', 'underline', 'strike'], ['bulletList', 'orderedList', 'blockquote'], ['link', 'unlink', 'image', 'table'], ['source', 'fullscreen']],
-    presetFull: [['undo', 'redo'], ['heading', 'blockStyle', 'inlineStyle'], ['bold', 'italic', 'underline', 'strike', 'highlight'], ['subscript', 'superscript', 'code', 'clearFormatting'], ['bulletList', 'orderedList', 'blockquote', 'codeBlock'], ['align'], ['link', 'unlink', 'image', 'table', 'horizontalRule', 'specialChars'], ['source', 'fullscreen']],
+    presetFull: [['undo', 'redo'], ['heading', 'blockStyle', 'inlineStyle'], ['bold', 'italic', 'underline', 'strike', 'highlight'], ['subscript', 'superscript', 'code', 'clearFormatting'], ['bulletList', 'orderedList', 'blockquote', 'descriptionList', 'codeBlock'], ['align'], ['link', 'unlink', 'image', 'table', 'horizontalRule', 'specialChars'], ['source', 'fullscreen']],
 };
 
 const CHAR_NAMES = {' ': 'NBSP', '­': 'SHY'};

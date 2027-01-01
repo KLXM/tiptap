@@ -7,13 +7,13 @@ import {
     ChevronDown, Heading1, Heading2, Heading3, Heading4, Heading5, Heading6, ExternalLink, FileText, FolderOpen,
     Globe, Mail, Phone, Trash, Check, X, BetweenHorizontalStart, BetweenHorizontalEnd, BetweenVerticalStart,
     BetweenVerticalEnd, TableCellsMerge, TableCellsSplit, Columns3, Rows3, Plus, Puzzle, Database, Pencil, ListIndentIncrease, ListIndentDecrease, ListTree, Palette,
-    Film, MonitorPlay, Play, Braces, Ellipsis,
+    Film, MonitorPlay, Play, Braces, Ellipsis, BookA,
 } from 'lucide';
 
 const icons = {
     bold: LetterB, italic: Italic, underline: Underline, strike: Strikethrough, code: Code, highlight: Highlighter,
     subscript: Subscript, superscript: Superscript, clearFormatting: RemoveFormatting,
-    bulletList: List, orderedList: ListOrdered, blockquote: TextQuote, codeBlock: SquareCode, horizontalRule: Minus,
+    bulletList: List, orderedList: ListOrdered, blockquote: TextQuote, descriptionList: BookA, codeBlock: SquareCode, horizontalRule: Minus,
     align: TextAlignStart, alignLeft: TextAlignStart, alignCenter: TextAlignCenter, alignRight: TextAlignEnd,
     alignJustify: TextAlignJustify,
     link: Link, unlink: Unlink, image: Image, table: Table, specialChars: Omega,

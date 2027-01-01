@@ -321,6 +321,9 @@ i.rex-tiptap-icon {
 .rex-tiptap-prose ul, .rex-tiptap-prose ol { margin: 0 0 .8em; padding-inline-start: 1.6em; }
 .rex-tiptap-prose li > p { margin: 0 0 .25em; }
 .rex-tiptap-prose blockquote { margin: 0 0 .8em; padding: .2em 0 .2em 1em; border-inline-start: 4px solid var(--_border); color: var(--_muted); }
+.rex-tiptap-prose dl { margin: 0 0 .8em; }
+.rex-tiptap-prose dt { font-weight: 600; }
+.rex-tiptap-prose dd { margin: 0 0 .5em 1.25em; }
 .rex-tiptap-prose a { color: var(--_accent); text-decoration: underline; }
 .rex-tiptap-prose code { padding: .1em .3em; border-radius: 4px; background: var(--_surface); font-family: var(--_mono); font-size: .9em; }
 .rex-tiptap-prose pre { margin: 0 0 .8em; padding: .8em 1em; border-radius: var(--_radius); background: var(--rex-color-code-bg, #1f2430); color: var(--rex-color-code-text, #e6e9ef); font-family: var(--_mono); font-size: .88em; overflow-x: auto; }

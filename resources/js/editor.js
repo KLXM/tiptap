@@ -19,6 +19,7 @@ import {mediaDialogs, rexHtmlEmbed, rexOembed, rexVideo} from './media.js';
 import {closeHistory} from '@tiptap/pm/history';
 import {cleanPastedHtml, fitHeadings, hrefFor, htmlIsPlain, isInternalPaste, looksLikeMarkdown, pasteTip, rememberCopy, rexAutoLink, showNote} from './smart.js';
 import {rexUpload, uploadMethods} from './upload.js';
+import {DescriptionDetails, DescriptionList, DescriptionTerm} from './description-list.js';
 
 let uid = 0;
 
@@ -222,6 +223,9 @@ export class RexTiptapEditor {
         if (config.placeholder) {
             extensions.push(Placeholder.configure({placeholder: config.placeholder}));
         }
+        if (has('descriptionList')) {
+            extensions.push(DescriptionList, DescriptionTerm, DescriptionDetails);
+        }
         if (has('highlight')) {
             extensions.push(Highlight);
         }
@@ -340,7 +344,7 @@ export class RexTiptapEditor {
                     if (/<(img|video|picture|iframe)\b/i.test(html)) {
                         setTimeout(() => this.note(t('pasteMediaRemoved')), 0);
                     }
-                    return cleanPastedHtml(html);
+                    return cleanPastedHtml(html, {descriptionList: this.has('descriptionList')});
                 },
                 // Paste: plain text (profile setting), YouTube/Vimeo address → video, Markdown → formatting
                 handlePaste: (view, event) => {
@@ -1388,8 +1392,8 @@ function safe(fn) {
 /** HTML for the source view: blocks on separate lines */
 function formatHtml(html) {
     return html
-        .replace(/(<\/(p|h[1-6]|blockquote|ul|ol|li|table|thead|tbody|tr|pre)>)(?!\n)/g, '$1\n')
-        .replace(/(<(ul|ol|table|thead|tbody|tr|blockquote)(\s[^>]*)?>)(?!\n)/g, '$1\n')
+        .replace(/(<\/(p|h[1-6]|blockquote|ul|ol|li|dl|dt|dd|table|thead|tbody|tr|pre)>)(?!\n)/g, '$1\n')
+        .replace(/(<(ul|ol|dl|table|thead|tbody|tr|blockquote)(\s[^>]*)?>)(?!\n)/g, '$1\n')
         .replace(/(<hr\s*\/?>|<br\s*\/?>(?=<))/g, '$1\n')
         .trim();
 }

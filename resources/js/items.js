@@ -286,6 +286,10 @@ export const builtinItems = {
     blockquote: {...node('blockquote', 'toggleBlockquote'), context: ({editor}) => editor.isActive('blockquote') ? [
         {label: t('quoteRemove'), icon: 'blockquote', run: () => chain(editor).lift('blockquote').run()},
     ] : null},
+    descriptionList: {...node('descriptionList', 'toggleDescriptionList'), context: ({editor}) => editor.isActive('descriptionList') ? [
+        {label: t('descriptionItemToggle'), icon: 'descriptionList', run: () => chain(editor).toggleDescriptionItem().run()},
+        {label: t('descriptionListRemove'), icon: 'paragraph', run: () => chain(editor).toggleDescriptionList().run()},
+    ] : null},
     codeBlock: {...node('codeBlock', 'toggleCodeBlock'), context: ({editor}) => editor.isActive('codeBlock') ? [
         {label: t('codeBlockRemove'), icon: 'paragraph', run: () => chain(editor).setParagraph().run()},
     ] : null},

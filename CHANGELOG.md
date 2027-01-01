@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.24 – 2027-01-01
+
+- **Definitionslisten** (`<dl>`, `<dt>`, `<dd>`): neues Werkzeug „Definitionsliste“ für Begriffe mit Erklärung, z. B. Glossar oder FAQ. Markierte Absätze werden abwechselnd Begriff und Erklärung; ein einzelner Absatz wird der Begriff, danach geht es mit der Erklärung weiter. Enter wechselt zwischen Begriff und Erklärung, Enter in einer leeren letzten Zeile verlässt die Liste, Tab tauscht Begriff und Erklärung. Rechtsklick: tauschen oder die Liste in Absätze auflösen. Nur in HTML-Profilen (Markdown kennt keine Definitionslisten); im Builder unter „Block“ und in der Vorlage „Voll“.
+- Einfügen aus Word oder Webseiten: Definitionslisten bleiben erhalten, wenn das Profil das Werkzeug hat (bisher wurden sie immer in Absätze aufgelöst).
+- Quelltext-Ansicht bricht Definitionslisten zeilenweise um.
+
 ## 1.0.0-beta.23 – 2026-12-23
 
 - An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): Skripte auf der Website und Profile hängen an `ResponseOutputFilter` und `AddonsBooted`. **Verlangt** REDAXO-Core 6.x ab #6906.

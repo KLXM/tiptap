@@ -116,6 +116,7 @@ final class Registry
             new Item('orderedList', $m('orderedList'), 'orderedList', 'block', elements: ['ol' => ['start'], 'li' => []]),
             new Item('listStyle', $m('listStyle'), 'listStyle', 'block', markdown: false, description: $d('listStyle'), menu: true),
             new Item('blockquote', $m('blockquote'), 'blockquote', 'block', elements: ['blockquote' => []]),
+            new Item('descriptionList', $m('descriptionList'), 'descriptionList', 'block', markdown: false, elements: ['dl' => [], 'dt' => [], 'dd' => []], description: $d('descriptionList')),
             new Item('codeBlock', $m('codeBlock'), 'codeBlock', 'block', elements: ['pre' => [], 'code' => []]),
             new Item('horizontalRule', $m('horizontalRule'), 'horizontalRule', 'block', elements: ['hr' => []]),
 

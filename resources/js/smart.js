@@ -37,7 +37,7 @@ export function looksLikeMarkdown(text) {
 }
 
 /** HTML in the clipboard without real formatting (code editors: only div/span/pre/br) → treat as plain text */
-export const htmlIsPlain = html => !html || !/<(p|h[1-6]|ul|ol|li|b|strong|em|i|a|table|blockquote|img)\b/i.test(html.replace(/<(meta|style)\b[\s\S]*?(<\/style>|>)/gi, ''));
+export const htmlIsPlain = html => !html || !/<(p|h[1-6]|ul|ol|li|b|strong|em|i|a|table|blockquote|dl|img)\b/i.test(html.replace(/<(meta|style)\b[\s\S]*?(<\/style>|>)/gi, ''));
 
 /** Shift headings to the allowed levels (# → smallest allowed level …), otherwise paragraph */
 export function fitHeadings(markdown, levels) {
@@ -232,7 +232,7 @@ const UNWRAP = 'span,font,small,big,abbr,acronym,cite,dfn,kbd,samp,var,time,mark
 
 /** Containers: unwrap if they contain blocks, turn into a paragraph if only text (otherwise text runs together) */
 const CONTAINERS = 'div,section,article,main,figure,figcaption,center,address,details,summary,dd,dt,dl';
-const BLOCKS = 'p,h1,h2,h3,h4,h5,h6,ul,ol,li,blockquote,pre,table,hr,' + CONTAINERS;
+const BLOCKS = 'p,h1,h2,h3,h4,h5,h6,ul,ol,li,dl,dt,dd,blockquote,pre,table,hr,' + CONTAINERS;
 
 /** Attributes that may stay (the editor checks against the profile again afterwards) */
 const KEEP_ATTRS = {a: ['href'], ol: ['start', 'type'], td: ['colspan', 'rowspan'], th: ['colspan', 'rowspan']};
@@ -243,7 +243,7 @@ const KEEP_ATTRS = {a: ['href'], ol: ['start', 'type'], td: ['colspan', 'rowspan
  * Whatever remains (headings, paragraphs, lists, links, bold, italic, tables …) is filtered by the editor according
  * to the profile; on save it is additionally sanitized on the server.
  */
-export function cleanPastedHtml(html) {
+export function cleanPastedHtml(html, {descriptionList = false} = {}) {
     // remove event and style attributes before parsing (CSP reports, none of it may ever take effect)
     html = html.replace(/\s(?:on[a-z]+|style)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
     const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -263,8 +263,17 @@ export function cleanPastedHtml(html) {
             n.replaceWith(...n.childNodes);
         }
     });
+    // description lists stay if the profile has them; terms and descriptions hold text only (lines instead of blocks)
+    const containers = descriptionList ? CONTAINERS.replace(',dd,dt,dl', '') : CONTAINERS;
+    if (descriptionList) {
+        body.querySelectorAll('dt, dd').forEach(n => {
+            [...n.children].filter(c => c.matches(BLOCKS)).forEach((c, i, all) => {
+                c.replaceWith(...c.childNodes, ...(i < all.length - 1 ? [doc.createElement('br')] : []));
+            });
+        });
+    }
     // block containers: from the inside out
-    [...body.querySelectorAll(CONTAINERS)].reverse().forEach(n => {
+    [...body.querySelectorAll(containers)].reverse().forEach(n => {
         if ([...n.children].some(c => c.matches(BLOCKS))) {
             n.replaceWith(...n.childNodes);
         } else {
