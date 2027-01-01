@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-beta.25 – unveröffentlicht
+## 1.0.0-beta.25 – 2027-01-01
 
 - **Barrierefreie Ausgabe von selbst** (WCAG 2.2, BITV 2.0): `Tiptap::render()` korrigiert, was das Markup schon sagt, ohne sichtbaren Text zu ändern – neue Klasse `Klxm\Tiptap\Accessibility`, auch für andere AddOns:
   - Links in neuem Fenster bekommen einen versteckten Hinweis „(öffnet in neuem Tab)“ und `rel="noopener"`.
