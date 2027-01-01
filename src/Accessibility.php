@@ -3,7 +3,9 @@
 namespace Klxm\Tiptap;
 
 use Closure;
+use Redaxo\Core\Language\Language;
 use Redaxo\Core\MediaPool\Media;
+use Redaxo\Core\Util\Formatter;
 use Throwable;
 
 use function array_pop;
@@ -28,6 +30,7 @@ use function str_replace;
 use function str_starts_with;
 use function strip_tags;
 use function strtolower;
+use function substr;
 use function strtoupper;
 use function trim;
 
@@ -50,6 +53,70 @@ use const PHP_URL_PATH;
  */
 final class Accessibility
 {
+    /**
+     * Website texts of the notices per language (ISO 639-1 of the page language): new window and decimal separator of
+     * file sizes. Unknown languages get English. Projects add or change them with {@see self::setTexts()}.
+     */
+    private const array TEXTS = [
+        'de' => ['new_window' => '(öffnet in neuem Tab)', 'decimal' => ','],
+        'en' => ['new_window' => '(opens in a new tab)', 'decimal' => '.'],
+        'fr' => ['new_window' => '(s’ouvre dans un nouvel onglet)', 'decimal' => ','],
+        'es' => ['new_window' => '(se abre en una pestaña nueva)', 'decimal' => ','],
+        'it' => ['new_window' => '(si apre in una nuova scheda)', 'decimal' => ','],
+        'pt' => ['new_window' => '(abre em uma nova aba)', 'decimal' => ','],
+        'nl' => ['new_window' => '(opent in een nieuw tabblad)', 'decimal' => ','],
+        'da' => ['new_window' => '(åbner i en ny fane)', 'decimal' => ','],
+        'sv' => ['new_window' => '(öppnas i en ny flik)', 'decimal' => ','],
+        'nb' => ['new_window' => '(åpnes i en ny fane)', 'decimal' => ','],
+        'no' => ['new_window' => '(åpnes i en ny fane)', 'decimal' => ','],
+        'fi' => ['new_window' => '(avautuu uuteen välilehteen)', 'decimal' => ','],
+        'pl' => ['new_window' => '(otwiera się w nowej karcie)', 'decimal' => ','],
+        'cs' => ['new_window' => '(otevře se v nové kartě)', 'decimal' => ','],
+        'sk' => ['new_window' => '(otvorí sa na novej karte)', 'decimal' => ','],
+        'hu' => ['new_window' => '(új lapon nyílik meg)', 'decimal' => ','],
+        'ro' => ['new_window' => '(se deschide într-o filă nouă)', 'decimal' => ','],
+        'hr' => ['new_window' => '(otvara se u novoj kartici)', 'decimal' => ','],
+        'sl' => ['new_window' => '(odpre se v novem zavihku)', 'decimal' => ','],
+        'el' => ['new_window' => '(ανοίγει σε νέα καρτέλα)', 'decimal' => ','],
+        'tr' => ['new_window' => '(yeni sekmede açılır)', 'decimal' => ','],
+        'ru' => ['new_window' => '(откроется в новой вкладке)', 'decimal' => ','],
+        'uk' => ['new_window' => '(відкриється в новій вкладці)', 'decimal' => ','],
+        'ar' => ['new_window' => '(يفتح في علامة تبويب جديدة)', 'decimal' => '.'],
+        'ja' => ['new_window' => '（新しいタブで開きます）', 'decimal' => '.'],
+        'zh' => ['new_window' => '（在新标签页中打开）', 'decimal' => '.'],
+    ];
+
+    /** @var array<string, array<string, string>> texts set by the project */
+    private static array $texts = [];
+
+    /**
+     * Own texts for a language, e.g. in the project's boot():
+     * `Accessibility::setTexts('fr', ['new_window' => '(nouvel onglet)'])` – keys `new_window` and `decimal`.
+     *
+     * @param array<string, string> $texts
+     */
+    public static function setTexts(string $language, array $texts): void
+    {
+        self::$texts[strtolower($language)] = $texts + (self::$texts[strtolower($language)] ?? []);
+    }
+
+    /** Website text in the language of the page (or $language): project text, built-in text, English */
+    public static function siteText(string $key, ?string $language = null): string
+    {
+        if (null === $language) {
+            try {
+                $language = Language::getCurrent()->code;
+            } catch (Throwable) {
+                $language = 'de';
+            }
+        }
+        $language = strtolower($language);
+        $short = substr($language, 0, 2);
+
+        return self::$texts[$language][$key] ?? self::$texts[$short][$key]
+            ?? self::TEXTS[$short][$key] ?? self::TEXTS['en'][$key] ?? '';
+    }
+
     /** File types named in link texts (images and videos usually open in a viewer and are left alone) */
     public const array FILE_TYPES = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'odt', 'ods', 'odp', 'rtf', 'csv', 'txt', 'zip', 'epub', 'mp3', 'm4a', 'wav', 'ics', 'vcf', 'gpx', 'kml'];
 
@@ -69,7 +136,7 @@ final class Accessibility
             return $html;
         }
         $html = self::images($html, $nameFor);
-        $html = self::links($html, $newWindow ?? Output::text('tiptap_a11y_new_window'), $hiddenClass, $fileInfo ?? Output::text('tiptap_a11y_file'));
+        $html = self::links($html, $newWindow ?? self::siteText('new_window'), $hiddenClass, $fileInfo ?? '({0}, {1})');
 
         return self::tables($html);
     }
@@ -288,7 +355,10 @@ final class Accessibility
             return '';
         }
         try {
-            return Media::get(basename($path))?->getFormattedSize() ?? '';
+            $media = Media::get(basename($path));
+
+            // decimal separator of the page language (the core's getFormattedSize() always uses a comma)
+            return null !== $media ? Formatter::bytes($media->size, [1, self::siteText('decimal')]) : '';
         } catch (Throwable) {
             return '';
         }

@@ -66,6 +66,18 @@ Der Editor und die Ausgabe helfen, ohne dass die Redaktion Regeln kennen muss (W
 | Alternativtext = Bildunterschrift | `alt=""` |
 | Kopfzellen einer Tabelle | `scope="col"` in der ersten Zeile, sonst `scope="row"` |
 
+Die versteckten Hinweise stehen in der Sprache der Seite. Mitgeliefert sind gut 25 Sprachen (Deutsch, Englisch,
+Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, die skandinavischen, osteuropäischen, Griechisch,
+Türkisch, Russisch, Ukrainisch, Arabisch, Japanisch, Chinesisch), sonst Englisch. Auch das Dezimalzeichen der
+Dateigröße richtet sich nach der Sprache. Eigene Texte oder weitere Sprachen setzt das Projekt im `boot()`:
+
+```php
+use Klxm\Tiptap\Accessibility;
+
+Accessibility::setTexts('fr', ['new_window' => '(nouvel onglet)']);
+Accessibility::setTexts('lb', ['new_window' => '(gëtt an engem neien Tab op)', 'decimal' => ',']);
+```
+
 Andere AddOns nutzen dieselben Korrekturen für ihre Ausgabe:
 
 ```php

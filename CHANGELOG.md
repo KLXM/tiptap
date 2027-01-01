@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.26 – 2027-01-01
+
+- Die versteckten Hinweise der Ausgabe („öffnet in neuem Tab“) gibt es jetzt in gut 25 Sprachen, passend zur Sprache der Seite; unbekannte Sprachen bekommen Englisch. Eigene Texte und weitere Sprachen mit `Accessibility::setTexts()` (siehe Doku „Barrierefreiheit“).
+- Dateigrößen in Linknamen mit dem Dezimalzeichen der Sprache („1,2 MiB“ bzw. „1.2 MiB“).
+
 ## 1.0.0-beta.25 – 2027-01-01
 
 - **Barrierefreie Ausgabe von selbst** (WCAG 2.2, BITV 2.0): `Tiptap::render()` korrigiert, was das Markup schon sagt, ohne sichtbaren Text zu ändern – neue Klasse `Klxm\Tiptap\Accessibility`, auch für andere AddOns:

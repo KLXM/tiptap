@@ -59,7 +59,7 @@ final class Output
         $html = Accessibility::images(self::resolveMedia($html), self::linkName(...));
         $html = self::resolveOembed(self::resolveLinks($html), (bool) ($profile->config['embed']['consent'] ?? true));
 
-        return Accessibility::tables(Accessibility::links($html, self::text('tiptap_a11y_new_window'), 'rex-sr-only', self::text('tiptap_a11y_file')));
+        return Accessibility::tables(Accessibility::links($html, Accessibility::siteText('new_window')));
     }
 
     /** Name of a link target for an image-only link without alt text: page name, otherwise the host of the address */
