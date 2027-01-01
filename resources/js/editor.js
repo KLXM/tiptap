@@ -17,6 +17,7 @@ import Link from '@tiptap/extension-link';
 import {registry} from './registry.js';
 import {mediaDialogs, rexHtmlEmbed, rexOembed, rexVideo} from './media.js';
 import {closeHistory} from '@tiptap/pm/history';
+import {A11yPanel, fileType, vagueLink} from './a11y.js';
 import {cleanPastedHtml, fitHeadings, hrefFor, htmlIsPlain, isInternalPaste, looksLikeMarkdown, pasteTip, rememberCopy, rexAutoLink, showNote} from './smart.js';
 import {rexUpload, uploadMethods} from './upload.js';
 import {DescriptionDetails, DescriptionList, DescriptionTerm} from './description-list.js';
@@ -125,7 +126,16 @@ export class RexTiptapEditor {
         );
         const footer = config.backend || config.counter || config.maxLength ? this.footer : null;
 
-        root.replaceChildren(...[this.toolbar.childElementCount ? this.toolbar : null, this.body, footer].filter(Boolean));
+        root.replaceChildren(...[this.toolbar.childElementCount ? this.toolbar : null, this.body, this.a11yPanel()?.element, footer].filter(Boolean));
+    }
+
+    /** Accessibility hints below the text (a11y.js); off with the profile option a11yHints: false */
+    a11yPanel() {
+        if (false === this.config.a11yHints || this.markdown && !this.config.headings?.length) {
+            return null;
+        }
+        this.a11y ??= new A11yPanel(this);
+        return this.a11y;
     }
 
     listen() {
@@ -521,6 +531,7 @@ export class RexTiptapEditor {
             }
             this.updateCounter();
             this.updateBubble();
+            this.a11y?.schedule();
         });
     }
 
@@ -1064,6 +1075,25 @@ export class RexTiptapEditor {
         if (link.targetBlank) {
             fields.push(el('label', {className: 'rex-tiptap-check'}, blank, el('span', {text: t('linkBlank')})));
         }
+        // accessibility: vague link text, and what the website adds on its own (file type/size, new window notice)
+        const at = editor.view.domAtPos(from).node;
+        const anchor = editing ? (1 === at?.nodeType ? at : at?.parentElement)?.closest?.('a') : null;
+        const linkTextNow = () => (empty ? text.value : (anchor?.textContent ?? editor.state.doc.textBetween(from, to, ' '))).trim();
+        const a11yInfo = el('small', {className: 'rex-tiptap-hint rex-tiptap-a11y-hint', role: 'status'});
+        const showA11y = () => {
+            const words = linkTextNow();
+            a11yInfo.textContent = [
+                words && vagueLink(words) ? t('a11yVagueLink', words) : '',
+                fileType(url.value) ? t('a11yFileLink') : '',
+                blank.checked && link.targetBlank ? t('a11yBlankLink') : '',
+            ].filter(Boolean).join(' ');
+        };
+        url.addEventListener('input', showA11y);
+        url.addEventListener('change', showA11y);
+        text.addEventListener('input', showA11y);
+        blank.addEventListener('change', showA11y);
+        fields.push(a11yInfo);
+        showA11y();
 
         const pickers = [];
         const pick = picker(config);
@@ -1085,6 +1115,7 @@ export class RexTiptapEditor {
                 const [item] = items ?? [];
                 if (item) {
                     url.value = config.mediaUrl + encodeURIComponent(item.value);
+                    showA11y();
                     if (empty && !text.value) {
                         text.value = item.value;
                     }
@@ -1374,6 +1405,7 @@ export class RexTiptapEditor {
             this.sync(true);
         }
         this.codeView?.destroy();
+        this.a11y?.destroy();
         this.editor?.destroy();
         this.editor = null;
         this.textarea.hidden = false;

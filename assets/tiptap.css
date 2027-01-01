@@ -1226,3 +1226,61 @@ html.rex-tiptap-has-fullscreen {
     z-index: var(--rex-tiptap-float-z, 2147483000);
     max-width: min(460px, calc(100vw - 16px));
 }
+
+/* Accessibility hints below the text (a11y.js) – soft, collapsed */
+.rex-tiptap-a11y {
+    margin: 0;
+    padding: 4px 10px;
+    border-top: 1px solid var(--_border-soft);
+    font-size: 12px;
+    color: var(--_muted, var(--_text));
+}
+
+.rex-tiptap-a11y[hidden] {
+    display: none;
+}
+
+.rex-tiptap-a11y-summary {
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.rex-tiptap-a11y-summary::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d08700;
+}
+
+.rex-tiptap-a11y-list {
+    margin: 4px 0 2px;
+    padding-left: 18px;
+}
+
+.rex-tiptap-a11y-list li + li {
+    margin-top: 4px;
+}
+
+.rex-tiptap-a11y-show {
+    min-height: 24px;
+    padding: 0 8px;
+    border: 1px solid var(--_border);
+    border-radius: calc(var(--_radius) - 2px);
+    background: var(--_bg);
+    color: var(--_text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.rex-tiptap-float .rex-tiptap-a11y {
+    background: var(--_raised);
+    border-radius: 0 0 var(--_radius) var(--_radius);
+}
+
+.rex-tiptap-a11y-hint:empty {
+    display: none;
+}

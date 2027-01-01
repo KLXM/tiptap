@@ -79,6 +79,8 @@ final readonly class Profile
         'stickyToolbar' => true,
         'contentClass' => '',
         'pasteText' => false,
+        // hints on accessibility below the text (vague link texts, heading levels, tables, alt texts)
+        'a11yHints' => true,
     ];
 
     public function __construct(
@@ -322,7 +324,7 @@ final readonly class Profile
         $out['maxLength'] = self::int($config['maxLength'] ?? null, $d['maxLength'], 0, 1_000_000);
         $out['placeholder'] = is_string($config['placeholder'] ?? null) ? mb_substr(trim($config['placeholder']), 0, 191) : '';
         $out['contentClass'] = self::classList(is_string($config['contentClass'] ?? null) ? $config['contentClass'] : '');
-        foreach (['counter', 'stickyToolbar', 'pasteText'] as $key) {
+        foreach (['counter', 'stickyToolbar', 'pasteText', 'a11yHints'] as $key) {
             $out[$key] = array_key_exists($key, $config) ? (bool) $config[$key] : $d[$key];
         }
 

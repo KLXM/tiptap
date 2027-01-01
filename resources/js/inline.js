@@ -50,6 +50,11 @@ export class RexTiptapInline extends RexTiptapEditor {
             this.buildMore();
             this.float.append(this.toolbar);
         }
+        // accessibility hints below the floating toolbar (a11y.js)
+        const a11y = this.a11yPanel();
+        if (a11y) {
+            this.float.append(a11y.element);
+        }
         this.layer.append(this.float);
     }
 
